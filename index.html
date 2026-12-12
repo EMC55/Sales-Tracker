@@ -55,29 +55,40 @@
     <div class="hero-card">
       <div class="hero-greet" id="heroGreet">Welcome</div>
       <div class="hero-date" id="heroDate"></div>
-      <div class="progress-row">
-        <div class="progress-card">
-          <div class="progress-head"><span>Visits today</span><span id="visitCountLabel">0/5</span></div>
-          <div class="bar-track"><div id="visitBar" class="bar-fill" style="width: 0%; background: var(--brand);"></div></div>
+      <div class="ring-row">
+        <div class="ring-stat">
+          <svg viewBox="0 0 100 100" class="ring-svg">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"></circle>
+            <circle id="visitRing" cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" transform="rotate(-90 50 50)"></circle>
+            <text id="visitRingNum" x="50" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">0</text>
+            <text x="50" y="63" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.65)">of 5</text>
+          </svg>
+          <div class="ring-label">Visits today</div>
         </div>
-        <div class="progress-card">
-          <div class="progress-head"><span>New customers this month</span><span id="newCustLabel">0/5</span></div>
-          <div class="bar-track"><div id="newCustBar" class="bar-fill alt" style="width: 0%; background: var(--amber);"></div></div>
+        <div class="ring-stat">
+          <svg viewBox="0 0 100 100" class="ring-svg">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"></circle>
+            <circle id="newCustRing" cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" transform="rotate(-90 50 50)"></circle>
+            <text id="newCustRingNum" x="50" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">0</text>
+            <text x="50" y="63" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.65)">of 5</text>
+          </svg>
+          <div class="ring-label">New customers<br>this month</div>
         </div>
       </div>
+      <span id="visitCountLabel" class="hidden">0/5</span><span id="newCustLabel" class="hidden">0/5</span>
     </div>
 
     <div id="attendanceAlertBanner" class="attendance-alert-banner hidden"></div>
 
-    <div class="cal-card cal-collapsed" id="calCard">
-      <button type="button" class="cal-toggle-row" id="calToggleBtn">
-        <div class="cal-title-group">
-          <i data-lucide="calendar-check-2" class="cal-title-icon"></i>
-          <span class="cal-title-text">Attendance &amp; Visit Tracker</span>
-          <span id="calCollapsedSummary" class="cal-collapsed-hint"></span>
-        </div>
-        <i data-lucide="chevron-down" class="cal-toggle-chevron"></i>
-      </button>
+    <div class="cal-card" id="calCard">
+      <div class="wk-head">
+        <h3><i data-lucide="calendar-check-2"></i>This week</h3>
+        <button type="button" class="wk-apply" id="wkApplyBtn"><i data-lucide="calendar-plus"></i>Apply MC / leave</button>
+      </div>
+      <div id="wkStrip" class="wk-strip"></div>
+      <p class="wk-hint">Tap a day to mark MC, leave or off day.</p>
+      <hr class="wk-divider">
+      <button type="button" class="wk-seemonth" id="calToggleBtn">See full month <i data-lucide="chevron-right"></i></button>
 
       <div id="calExpandedBody" class="cal-expanded-body hidden">
         <div class="cal-header-row">
@@ -247,14 +258,14 @@
 
     <div class="card chart-card">
       <div class="chart-head"><span class="dot core"></span><span>Core customers · target 30%</span></div>
-      <svg id="coreChart" viewBox="0 0 320 150" class="chart-svg"><rect x="12" y="34" width="296.0" height="82.0" rx="6" fill="none" stroke="var(--line)" stroke-width="1"></rect><rect class="dash-bar" x="12" y="34" width="2.0" height="82.0" rx="6" fill="var(--red)" style="cursor:pointer;"></rect><text x="20" y="22.0" font-size="16" font-weight="800" fill="var(--ink)">0.00%</text><text x="308" y="22.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used RM0</text><line x1="228.8" y1="30" x2="228.8" y2="120.0" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"></line><text x="228.8" y="26.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target 30%</text><text x="12" y="134.0" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: RM3,250,000 · Left: RM3,250,000</text><text x="308" y="134.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">C020</text></svg>
+      <svg id="coreChart" viewBox="0 0 320 160" class="chart-svg"><rect x="12" y="34" width="296.0" height="82.0" rx="6" fill="none" stroke="var(--line)" stroke-width="1"></rect><rect class="dash-bar" x="12" y="34" width="2.0" height="82.0" rx="6" fill="var(--red)" style="cursor:pointer;"></rect><text x="20" y="22.0" font-size="16" font-weight="800" fill="var(--ink)">0.00%</text><text x="308" y="22.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used RM0</text><line x1="228.8" y1="30" x2="228.8" y2="120.0" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"></line><text x="228.8" y="26.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target 30%</text><text x="12" y="134.0" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: RM3,250,000 · Left: RM3,250,000</text><text x="308" y="134.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">C020</text></svg>
       <p class="hint" style="margin:6px 0 0;">Tap the bar to see this month's sales by customer.</p>
       <div id="coreBreakdown" class="entry-list hidden"></div>
     </div>
 
     <div class="card chart-card">
       <div class="chart-head"><span class="dot noncore"></span><span>Non-core customers · target 10%</span></div>
-      <svg id="noncoreChart" viewBox="0 0 320 150" class="chart-svg"><rect x="12" y="34" width="296.0" height="82.0" rx="6" fill="none" stroke="var(--line)" stroke-width="1"></rect><rect class="dash-bar" x="12" y="34" width="14.0" height="82.0" rx="6" fill="var(--red)" style="cursor:pointer;"></rect><text x="20" y="22.0" font-size="16" font-weight="800" fill="var(--ink)">0.65%</text><text x="308" y="22.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used RM48,000</text><line x1="228.8" y1="30" x2="228.8" y2="120.0" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"></line><text x="228.8" y="26.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target 10%</text><text x="12" y="134.0" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: RM7,410,000 · Left: RM7,362,000</text><text x="308" y="134.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">C020</text></svg>
+      <svg id="noncoreChart" viewBox="0 0 320 160" class="chart-svg"><rect x="12" y="34" width="296.0" height="82.0" rx="6" fill="none" stroke="var(--line)" stroke-width="1"></rect><rect class="dash-bar" x="12" y="34" width="14.0" height="82.0" rx="6" fill="var(--red)" style="cursor:pointer;"></rect><text x="20" y="22.0" font-size="16" font-weight="800" fill="var(--ink)">0.65%</text><text x="308" y="22.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used RM48,000</text><line x1="228.8" y1="30" x2="228.8" y2="120.0" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"></line><text x="228.8" y="26.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target 10%</text><text x="12" y="134.0" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: RM7,410,000 · Left: RM7,362,000</text><text x="308" y="134.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">C020</text></svg>
       <p class="hint" style="margin:6px 0 0;">Tap the bar to see this month's sales by customer.</p>
       <div id="noncoreBreakdown" class="entry-list hidden"></div>
     </div>
@@ -269,7 +280,7 @@
     <h2 class="section-title">New customers this month</h2>
     <div class="progress-card" style="margin-bottom:14px;">
       <div class="progress-head"><span>Progress toward monthly target</span><span id="dashNewCustLabel">0/5</span></div>
-      <div class="bar-track"><div id="dashNewCustBar" class="bar-fill alt" style="width: 0%; background: var(--amber);"></div></div>
+      <div class="bar-track"><div id="dashNewCustBar" class="bar-fill alt" style="width: 0%; background: var(--brand);"></div></div>
     </div>
     <div id="newCustomersList" class="entry-list"><p class="empty">No new customers visited yet this month.</p></div>
     </div>
@@ -281,67 +292,67 @@
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>ANN HO TIMBER TRADING SDN BHD</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>ANN HO TIMBER TRADING SDN BHD</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>ENQUEST SDN BHD</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>ENQUEST SDN BHD</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>HOONG SIM HARDWARE &amp; TIMBER TRADING SDN. BHD.</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>HOONG SIM HARDWARE &amp; TIMBER TRADING SDN. BHD.</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>JAIWAN HARDWARE SDN BHD</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>JAIWAN HARDWARE SDN BHD</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>LAI SENG ENTERPRISE</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>LAI SENG ENTERPRISE</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>LOOM SAM TIMBER HARDWARE SDN BHD</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>LOOM SAM TIMBER HARDWARE SDN BHD</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>LEONG HUAT HARDWARE &amp; TIMBER TRADING</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>LEONG HUAT HARDWARE &amp; TIMBER TRADING</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>SYARIKAT PERNIAGAAN HONG SENG</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>SYARIKAT PERNIAGAAN HONG SENG</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>ENQUEST CONSTRUCTION SDN BHD</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>ENQUEST CONSTRUCTION SDN BHD</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>LH TEMERLOH SDN BHD</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>LH TEMERLOH SDN BHD</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
         <div class="entry-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-x" aria-hidden="true" class="lucide lucide-user-x"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg></div>
         <div class="entry-body">
-          <div class="entry-top"><span>SYARIKAT PERNIAGAAN LIAN HUAT</span><span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span></div>
+          <div class="entry-top"><span>SYARIKAT PERNIAGAAN LIAN HUAT</span><span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span></div>
         </div>
       </div>
       <div class="entry">
@@ -669,10 +680,10 @@
   --ink:#1c1f26; --muted:#6b7280; --line:#e5e7eb; --bg:#fafafa; --card:#ffffff;
   --brand:#1f3a5f; --brand-ink:#1f3a5f; --brand-soft:#f1f4f7;
   --emc-red:#a3342c; --emc-navy:#1f3a5f;
-  --green:#3f6b4f; --green-soft:#eef3ef;
+  --green:#1f3a5f; --green-soft:#eef1f5;
   --red:#a3342c; --red-soft:#f7eceb;
-  --amber:#8a6a2f; --amber-soft:#f5f0e6;
-  --off:#5c5870; --off-soft:#f0eff3;
+  --amber:#6d87a8; --amber-soft:#eef2f6;
+  --off:#9a9ea6; --off-soft:#f1f1f3;
   --radius:10px;
 }
 @media (prefers-color-scheme: dark){
@@ -701,9 +712,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .hero-card{background:var(--emc-navy);border-radius:var(--radius);padding:18px 16px 14px;margin-top:4px;color:#fff;}
 .hero-greet{font-size:16px;font-weight:800;letter-spacing:.1px;}
 .hero-date{font-size:12px;font-weight:500;color:rgba(255,255,255,.65);margin-top:2px;margin-bottom:14px;}
-.hero-card .progress-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none;}
-.hero-card .progress-head{color:rgba(255,255,255,.75);}
-.hero-card .bar-track{background:rgba(255,255,255,.18);}
+.ring-row{display:flex;gap:10px;}
+.ring-stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;}
+.ring-svg{width:84px;height:84px;}
+.ring-label{margin-top:4px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.75);text-align:center;line-height:1.3;}
 
 .bottomnav{overflow:visible;}
 .navbtn-fab{position:relative;padding-top:0;justify-content:flex-start;}
@@ -713,7 +725,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .navbtn-fab.active span:last-child{color:var(--brand);}
 
 .entry-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;letter-spacing:.2px;}
-.av-c0{background:#3b5b7a;} .av-c1{background:#6b7a3b;} .av-c2{background:#7a3b6b;} .av-c3{background:#3b7a6e;} .av-c4{background:#4a4a6b;}
+.av-c0{background:var(--brand);} .av-c1{background:var(--brand);} .av-c2{background:var(--brand);} .av-c3{background:var(--brand);} .av-c4{background:var(--brand);}
 .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;color:var(--ink);line-height:1.2;}
 .brand i{width:20px;height:20px;color:var(--brand);}
 .brand-logo{width:28px;height:28px;object-fit:contain;flex-shrink:0;}
@@ -766,7 +778,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .suggestion-item small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px;}
 .cust-status{font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:8px;margin:-8px 0 14px;display:inline-block;}
 .cust-status.existing{background:var(--brand-soft);color:var(--brand-ink);}
-.cust-status.is-core{background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;}
+.cust-status.is-core{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);}
 .core-star-icon{width:12px;height:12px;color:var(--amber);vertical-align:-2px;fill:var(--amber);}
 .cust-status.new{background:var(--green-soft);color:var(--green);}
 
@@ -860,11 +872,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 
 .settings-btn{padding:7px 9px;display:flex;align-items:center;justify-content:center;}
 .settings-btn i{width:15px;height:15px;}
-.attendance-alert-banner{background:#f5f0e6;border:1px solid #e3d6b8;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;}
+.attendance-alert-banner{background:var(--red-soft);border:1px solid #e3b9b5;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;}
 .attendance-alert-banner.hidden{display:none;}
-.attendance-alert-banner .alert-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#6b5323;}
+.attendance-alert-banner .alert-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--red);}
 .attendance-alert-banner .alert-row i{width:16px;height:16px;flex-shrink:0;}
-.attendance-alert-banner button{width:100%;padding:9px;border-radius:8px;border:1px solid #e3d6b8;background:#faf6ec;color:#6b5323;font-size:12.5px;font-weight:700;cursor:pointer;}
+.attendance-alert-banner button{width:100%;padding:9px;border-radius:8px;border:1px solid #e3b9b5;background:#fbf3f2;color:var(--red);font-size:12.5px;font-weight:700;cursor:pointer;}
 .dash-month-bar{background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px;}
 .dash-month-bar .cal-nav-group{justify-content:center;}
 .cal-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:18px;}
@@ -886,33 +898,46 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .cal-legend{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:6px;margin-bottom:12px;}
 .cal-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--muted);}
 .cal-sw{width:9px;height:9px;border-radius:2px;display:inline-block;}
-.cal-sw-green{background:#3f6b4f;}
-.cal-sw-amber{background:#8a6a2f;}
-.cal-sw-red{background:#a3342c;}
-.cal-sw-off{background:#5c5870;}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px;}
-.cal-dow{text-align:center;font-size:10px;font-weight:700;color:var(--muted);padding-bottom:3px;}
-.cal-day{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);position:relative;}
+.cal-sw-green{background:var(--green);}
+.cal-sw-amber{background:var(--amber);}
+.cal-sw-red{background:var(--red);}
+.cal-sw-off{background:var(--off);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px;}
+.cal-dow{text-align:center;font-size:9.5px;font-weight:700;color:var(--muted);padding-bottom:4px;}
+.cal-day{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;cursor:pointer;background:transparent;color:var(--ink);position:relative;}
 .cal-day.blank{visibility:hidden;cursor:default;}
-.cal-day.future{color:var(--muted);border-style:dashed;background:transparent;}
-.cal-day .cal-daynum{line-height:1;}
-.cal-day::after{content:'';position:absolute;left:28%;right:28%;bottom:4px;height:3px;border-radius:2px;background:transparent;}
-.cal-day.cal-green{background:var(--card);}
-.cal-day.cal-green::after{background:#3f6b4f;}
-.cal-day.cal-amber{background:var(--card);}
-.cal-day.cal-amber::after{background:#8a6a2f;}
-.cal-day.cal-red{background:var(--card);}
-.cal-day.cal-red::after{background:#a3342c;}
-.cal-day.cal-off{background:var(--card);color:var(--ink);}
-.cal-day.cal-off::after{background:#5c5870;}
-.cal-day.today{border-color:var(--brand);border-width:1.5px;}
-.cal-day .cal-sub{font-size:7.5px;font-weight:700;margin-top:1px;color:var(--muted);}
-.cal-day .cal-status-icon{width:11px;height:11px;margin-top:1px;}
-.cal-day.cal-green .cal-status-icon{color:var(--muted);}
-.cal-day.cal-amber .cal-status-icon{color:var(--muted);}
-.cal-day.cal-red .cal-status-icon{color:var(--muted);}
-.cal-day.cal-off .cal-status-icon{color:var(--muted);}
+.cal-day.future{color:var(--line);}
+.cal-day .cal-daynum{position:relative;z-index:1;line-height:1;}
+.cal-day::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:transparent;}
+.cal-day.cal-green::after{background:var(--green);}
+.cal-day.cal-amber::after{background:var(--amber);}
+.cal-day.cal-red::after{background:var(--red);}
+.cal-day.cal-off{color:var(--muted);}
+.cal-day.cal-off::after{background:var(--off);}
+.cal-day.today{background:var(--brand-soft);font-weight:700;color:var(--brand);}
 .cal-subheading{font-size:13px;font-weight:700;margin:16px 0 8px;color:var(--ink);}
+
+/* --- Week strip (This week) --- */
+.wk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.wk-head h3{font-size:15px;margin:0;font-weight:700;display:flex;align-items:center;gap:6px;}
+.wk-head h3 i{width:16px;height:16px;color:var(--brand);}
+.wk-apply{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-soft);border-radius:20px;padding:7px 12px;cursor:pointer;white-space:nowrap;}
+.wk-apply i{width:13px;height:13px;}
+.wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.wk-day{border-radius:10px;padding:9px 1px 8px;text-align:center;cursor:pointer;background:var(--card);border:1px solid var(--line);position:relative;}
+.wk-day .wk-dname{font-size:9.5px;color:var(--muted);font-weight:600;margin-bottom:5px;display:block;}
+.wk-day .wk-dnum{font-size:14px;font-weight:700;color:var(--ink);display:block;}
+.wk-day .wk-stat{margin-top:6px;height:17px;display:flex;align-items:center;justify-content:center;}
+.wk-day.empty{background:repeating-linear-gradient(45deg, var(--off-soft), var(--off-soft) 4px, var(--card) 4px, var(--card) 8px);border-style:dashed;}
+.wk-day.empty .wk-dname, .wk-day.empty .wk-dnum{color:var(--muted);}
+.wk-badge{width:17px;height:17px;border-radius:50%;background:var(--brand);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+.wk-off-chip{font-size:8px;font-weight:700;letter-spacing:.2px;color:var(--muted);background:var(--off-soft);border-radius:5px;padding:2px 5px;}
+.wk-day.today{border:1.5px solid var(--brand);box-shadow:0 0 0 2px var(--brand-soft) inset;}
+.wk-hint{font-size:11px;color:var(--muted);margin:10px 0 0;}
+.wk-divider{border:none;border-top:1px solid var(--line);margin:12px 0;}
+.wk-seemonth{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--brand);cursor:pointer;background:none;border:none;width:100%;padding:2px 0;}
+.wk-seemonth i{width:14px;height:14px;transition:transform .15s;}
+.wk-seemonth.open i{transform:rotate(90deg);}
 .attendance-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .attendance-hit-rate{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:2px;}
 .attendance-hit-rate .value{font-size:26px;font-weight:800;color:var(--ink);}
@@ -920,18 +945,18 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .attendance-stat-cell{border-radius:10px;padding:10px 12px;}
 .attendance-stat-cell .num{font-size:18px;font-weight:800;display:block;}
 .attendance-stat-cell .lbl{font-size:10.5px;font-weight:600;margin-top:2px;display:block;}
-.attendance-stat-cell.met{background:#eef3ef;}
-.attendance-stat-cell.met .num{color:#3f6b4f;}
-.attendance-stat-cell.met .lbl{color:#2f5038;}
-.attendance-stat-cell.partial{background:#f5f0e6;}
-.attendance-stat-cell.partial .num{color:#8a6a2f;}
-.attendance-stat-cell.partial .lbl{color:#6b5323;}
-.attendance-stat-cell.zero{background:#f7eceb;}
-.attendance-stat-cell.zero .num{color:#a3342c;}
-.attendance-stat-cell.zero .lbl{color:#7a241d;}
-.attendance-stat-cell.leave{background:#f0eff3;}
-.attendance-stat-cell.leave .num{color:#5c5870;}
-.attendance-stat-cell.leave .lbl{color:#423f54;}
+.attendance-stat-cell.met{background:var(--green-soft);}
+.attendance-stat-cell.met .num{color:var(--green);}
+.attendance-stat-cell.met .lbl{color:var(--green);}
+.attendance-stat-cell.partial{background:var(--amber-soft);}
+.attendance-stat-cell.partial .num{color:var(--amber);}
+.attendance-stat-cell.partial .lbl{color:var(--amber);}
+.attendance-stat-cell.zero{background:var(--red-soft);}
+.attendance-stat-cell.zero .num{color:var(--red);}
+.attendance-stat-cell.zero .lbl{color:var(--red);}
+.attendance-stat-cell.leave{background:var(--off-soft);}
+.attendance-stat-cell.leave .num{color:var(--off);}
+.attendance-stat-cell.leave .lbl{color:var(--off);}
 .cal-leave-icon{color:var(--muted);}
 .cal-leave-icon i{width:18px;height:18px;}
 .leave-type-list{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto;margin-top:6px;}
@@ -1000,6 +1025,17 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const str = String(name||'');
     for(let i=0;i<str.length;i++){ hash = (hash*31 + str.charCodeAt(i)) | 0; }
     return 'av-c' + (Math.abs(hash) % 5);
+  }
+  function setRingProgress(ringId, numId, count, target){
+    const ring = document.getElementById(ringId);
+    const numEl = document.getElementById(numId);
+    if(!ring || !numEl) return;
+    const circ = 2*Math.PI*42;
+    const ratio = Math.max(0, Math.min(1, count/target));
+    ring.style.strokeDashoffset = (circ - ratio*circ).toFixed(2);
+    ring.style.stroke = count>=target ? '#ffffff' : 'rgba(255,255,255,.55)';
+    numEl.textContent = count;
+    numEl.style.fill = count>=target ? '#ffffff' : 'rgba(255,255,255,.9)';
   }
   function updateHeaderIdentity(){
     const code = sp();
@@ -1661,12 +1697,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 
     const visitCount = today.filter(r=> r.Channel==='Visit').length;
     document.getElementById('visitCountLabel').textContent = `${visitCount}/5`;
-    document.getElementById('visitBar').style.width = Math.min(100, visitCount/5*100)+'%';
-    document.getElementById('visitBar').style.background = visitCount>=5 ? 'var(--green)' : 'var(--brand)';
+    setRingProgress('visitRing', 'visitRingNum', visitCount, 5);
 
     document.getElementById('newCustLabel').textContent = `${monthNewCount}/5`;
-    document.getElementById('newCustBar').style.width = Math.min(100, monthNewCount/5*100)+'%';
-    document.getElementById('newCustBar').style.background = monthNewCount>=5 ? 'var(--green)' : 'var(--amber)';
+    setRingProgress('newCustRing', 'newCustRingNum', monthNewCount, 5);
 
     let monthVisitCount = 0;
     if(rows){
@@ -2120,18 +2154,55 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     `;
   }
 
+  function renderWeekStrip(){
+    const counts = calDayCounts();
+    const leaveMap = calLeaveMap();
+    const todayK = todayKey();
+    const now = new Date(todayK+'T00:00:00');
+    const sunday = new Date(now); sunday.setDate(now.getDate() - now.getDay());
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+    let html = '';
+    for(let i=0;i<7;i++){
+      const dt = new Date(sunday); dt.setDate(sunday.getDate()+i);
+      const k = dateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const isToday = k === todayK;
+      const isFuture = k > todayK;
+      const leave = leaveMap[k];
+      const c = counts[k] || 0;
+      let cls = 'wk-day', stat = '';
+      if(leave){
+        stat = `<span class="wk-off-chip">${LEAVE_ABBR[leave.type] || 'OFF'}</span>`;
+      } else if(isFuture){
+        cls += ' empty';
+      } else if(c > 0){
+        stat = `<span class="wk-badge">${c}</span>`;
+      } else {
+        cls += ' empty';
+      }
+      if(isToday) cls += ' today';
+      html += `<div class="${cls}" data-datekey="${k}"><span class="wk-dname">${dayNames[i]}</span><span class="wk-dnum">${dt.getDate()}</span><div class="wk-stat">${stat}</div></div>`;
+    }
+    document.getElementById('wkStrip').innerHTML = html;
+    document.querySelectorAll('#wkStrip .wk-day').forEach(el=>{
+      el.addEventListener('click', ()=> openCalDayModal(el.dataset.datekey, counts[el.dataset.datekey]||0, leaveMap[el.dataset.datekey]));
+    });
+  }
+
+  document.getElementById('wkApplyBtn').addEventListener('click', ()=>{
+    const counts = calDayCounts();
+    const leaveMap = calLeaveMap();
+    const k = todayKey();
+    openCalDayModal(k, counts[k]||0, leaveMap[k]);
+  });
+
   function renderCalendar(){
     const y = calViewDate.getFullYear(), m = calViewDate.getMonth();
     document.getElementById('calMonthLabel').textContent = calViewDate.toLocaleDateString('en-GB', {month:'long', year:'numeric'});
 
     const counts = calDayCounts();
     const leaveMap = calLeaveMap();
-    const todayK0 = todayKey();
-    const todayLeave = leaveMap[todayK0];
-    const todayCount = counts[todayK0] || 0;
-    document.getElementById('calCollapsedSummary').textContent = todayLeave
-      ? `· ${LEAVE_ABBR[todayLeave.type] || todayLeave.type} today`
-      : `· ${todayCount}/${VISIT_TARGET} today`;
+    renderWeekStrip();
 
     const firstDow = new Date(y, m, 1).getDay(); // 0=Sun
     const daysInMonth = new Date(y, m+1, 0).getDate();
@@ -2148,23 +2219,18 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       const isToday = k === todayK;
       const leave = leaveMap[k];
       let cls = 'cal-day';
-      let sub = '';
-      let icon = '';
       if(leave){
         cls += ' cal-off';
-        sub = LEAVE_ABBR[leave.type] || leave.type;
-        icon = LEAVE_ICON[leave.type] || 'calendar-off';
       } else if(isFuture){
         cls += ' future';
       } else {
         const c = counts[k] || 0;
-        if(c >= VISIT_TARGET){ cls += ' cal-green'; sub = String(c); icon = 'check-circle-2'; }
-        else if(c >= 1) { cls += ' cal-amber'; sub = String(c); icon = 'footprints'; }
-        else { cls += ' cal-red'; sub = String(c); icon = 'alert-circle'; }
+        if(c >= VISIT_TARGET){ cls += ' cal-green'; }
+        else if(c >= 1) { cls += ' cal-amber'; }
+        else { cls += ' cal-red'; }
       }
       if(isToday) cls += ' today';
-      const iconHtml = icon ? `<i data-lucide="${icon}" class="cal-status-icon"></i>` : '';
-      html += `<div class="${cls}" data-datekey="${k}"><span class="cal-daynum">${d}</span>${iconHtml}</div>`;
+      html += `<div class="${cls}" data-datekey="${k}"><span class="cal-daynum">${d}</span></div>`;
     }
     document.getElementById('calGrid').innerHTML = html;
 
@@ -2195,12 +2261,16 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   }
 
   document.getElementById('calToggleBtn').addEventListener('click', ()=>{
-    const card = document.getElementById('calCard');
+    const btn = document.getElementById('calToggleBtn');
     const body = document.getElementById('calExpandedBody');
-    const collapsing = !card.classList.contains('cal-collapsed');
-    card.classList.toggle('cal-collapsed');
+    const opening = body.classList.contains('hidden');
     body.classList.toggle('hidden');
-    if(!collapsing) renderCalendar(); // becoming expanded — make sure it's freshly rendered
+    btn.classList.toggle('open', opening);
+    btn.innerHTML = opening
+      ? 'Hide full month <i data-lucide="chevron-right"></i>'
+      : 'See full month <i data-lucide="chevron-right"></i>';
+    lucide.createIcons();
+    if(opening) renderCalendar(); // becoming expanded — make sure it's freshly rendered
   });
   document.getElementById('calPrevMonth').addEventListener('click', ()=>{
     calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth()-1, 1);
@@ -2406,23 +2476,36 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     return byCustomer;
   }
 
+  function polarPoint(cx,cy,r,angleDeg){
+    const rad = (angleDeg-90) * Math.PI/180;
+    return { x: cx + r*Math.cos(rad), y: cy + r*Math.sin(rad) };
+  }
+  function describeArc(cx,cy,r,startAngle,endAngle){
+    const start = polarPoint(cx,cy,r,startAngle);
+    const end = polarPoint(cx,cy,r,endAngle);
+    const largeArc = (endAngle-startAngle) <= 180 ? 0 : 1;
+    return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+  }
   function drawChart(svgId, label, pct, rm, cl, target){
     const svg = document.getElementById(svgId);
-    const w=320,h=150, padL=12, padR=12, padT=34, padB=34;
-    const chartW = w-padL-padR, chartH = h-padT-padB;
-    const maxVal = Math.max(target*1.3, pct) * 1.05 || target*1.3;
-    const barW = (pct/maxVal)*chartW;
-    const y = padT;
+    const w=320,h=160, cx=160, cy=92, r=60, sw=13;
     const meets = pct>=target;
-    const bar = `<rect class="dash-bar" x="${padL}" y="${y}" width="${Math.max(barW,2).toFixed(1)}" height="${chartH.toFixed(1)}" rx="6" fill="${meets?'var(--green)':'var(--red)'}" style="cursor:pointer;"/>`;
-    const track = `<rect x="${padL}" y="${y}" width="${chartW.toFixed(1)}" height="${chartH.toFixed(1)}" rx="6" fill="none" stroke="var(--line)" stroke-width="1"/>`;
-    const pctText = `<text x="${padL+8}" y="${(padT-12).toFixed(1)}" font-size="16" font-weight="800" fill="var(--ink)">${pct.toFixed(2)}%</text>`;
-    const rmText = `<text x="${w-padR}" y="${(padT-12).toFixed(1)}" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used ${fmtRM(rm)}</text>`;
-    const clText = `<text x="${padL}" y="${(padT+chartH+18).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: ${fmtRM(cl)} &middot; Left: ${fmtRM(Math.max(cl-rm,0))}</text>`;
-    const labelText = `<text x="${w-padR}" y="${(padT+chartH+18).toFixed(1)}" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">${label}</text>`;
-    const targetX = padL + (target/maxVal)*chartW;
-    const gridline = `<line x1="${targetX.toFixed(1)}" y1="${y-4}" x2="${targetX.toFixed(1)}" y2="${(y+chartH+4).toFixed(1)}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${targetX.toFixed(1)}" y="${(y-8).toFixed(1)}" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target ${target}%</text>`;
-    svg.innerHTML = track + bar + pctText + rmText + gridline + clText + labelText;
+    const maxScale = Math.max(target*2, pct*1.15, target+5);
+    const valueRatio = Math.max(0, Math.min(1, pct/maxScale));
+    const targetRatio = Math.max(0, Math.min(1, target/maxScale));
+    const valueAngle = -90 + valueRatio*180;
+    const targetAngle = -90 + targetRatio*180;
+    const hit = `<rect class="dash-bar" x="16" y="8" width="288" height="140" fill="transparent" style="cursor:pointer;"/>`;
+    const track = `<path d="${describeArc(cx,cy,r,-90,90)}" fill="none" stroke="var(--line)" stroke-width="${sw}" stroke-linecap="round"/>`;
+    const fillArc = valueAngle>-90 ? `<path class="dash-bar" d="${describeArc(cx,cy,r,-90,valueAngle)}" fill="none" stroke="${meets?'var(--brand)':'var(--red)'}" stroke-width="${sw}" stroke-linecap="round" style="cursor:pointer;"/>` : '';
+    const tOuter = polarPoint(cx,cy,r+sw/2+5,targetAngle);
+    const tInner = polarPoint(cx,cy,r-sw/2-5,targetAngle);
+    const tick = `<line x1="${tInner.x.toFixed(1)}" y1="${tInner.y.toFixed(1)}" x2="${tOuter.x.toFixed(1)}" y2="${tOuter.y.toFixed(1)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>`;
+    const pctText = `<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="27" font-weight="800" fill="var(--ink)">${pct.toFixed(2)}%</text>`;
+    const rmText = `<text x="${cx}" y="${cy+19}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Used ${fmtRM(rm)}</text>`;
+    const clText = `<text x="16" y="${h-14}" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: ${fmtRM(cl)} &middot; Left: ${fmtRM(Math.max(cl-rm,0))}</text>`;
+    const labelText = `<text x="${w-16}" y="${h-14}" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">${label}</text>`;
+    svg.innerHTML = hit + track + fillArc + tick + pctText + rmText + clText + labelText;
   }
 
   function customerOrdersThisMonth(customer){
@@ -2545,7 +2628,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 
     document.getElementById('dashNewCustLabel').textContent = `${list.length}/5`;
     document.getElementById('dashNewCustBar').style.width = Math.min(100, list.length/5*100)+'%';
-    document.getElementById('dashNewCustBar').style.background = list.length>=5 ? 'var(--green)' : 'var(--amber)';
+    document.getElementById('dashNewCustBar').style.background = 'var(--brand)';
 
     const wrap = document.getElementById('newCustomersList');
     if(list.length===0){ wrap.innerHTML = '<p class="empty">No new customers visited yet this month.</p>'; return; }
@@ -2650,7 +2733,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       <div class="entry">
         <div class="entry-avatar ${avatarColorClass(c)}">${initialsOf(c)}</div>
         <div class="entry-body">
-          <div class="entry-top"><span>${c}</span>${isCore ? `<span class="entry-tag" style="background:#f1ede1;color:#6b5323;border:1px solid #d9c9a0;">CORE</span>` : ''}</div>
+          <div class="entry-top"><span>${c}</span>${isCore ? `<span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span>` : ''}</div>
         </div>
       </div>`;
     }).join('') + (remaining > 0
