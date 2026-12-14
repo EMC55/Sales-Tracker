@@ -30,23 +30,30 @@
 
   <div id="settingsModal" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="card-head">Sync settings</div>
-      <p class="hint">Sync is already built into this app — you don't need to do anything. Every entry syncs automatically to the shared Google Sheet. This box is only for overriding it (e.g. testing a different Sheet); leave it blank to use the built-in default.</p>
-      <label class="field">
-        <span>Override sync URL (optional)</span>
-        <input type="text" id="endpointInput" placeholder="Leave blank to use the built-in sync">
-      </label>
+      <div class="card-head">Settings</div>
+      <p class="hint">Your entries sync automatically to the shared Google Sheet. There is nothing to set up.</p>
+      <p id="syncStatus" class="hint"></p>
       <div class="form-actions">
         <button type="button" class="btn ghost" id="settingsClose">Close</button>
-        <button type="button" class="btn primary" id="settingsSave">Save</button>
+        <button type="button" class="btn ghost" id="adminUnlockBtn">Admin tools</button>
       </div>
-      <button type="button" class="btn ghost full" id="testSyncBtn" style="margin-top:8px;">Test connection</button>
-      <p id="syncStatus" class="hint"></p>
 
-      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
-      <div class="card-head" style="color:var(--red);">Clear demo data</div>
-      <p class="hint">Wipe every check-in, quote, order, and trail point entered on this phone for the currently selected salesperson (<b id="clearSpName"></b>). This cannot be undone.</p>
-      <button type="button" class="btn ghost full" id="clearDataBtn" style="color:var(--red);border-color:var(--red-soft);">Clear all data for this salesperson</button>
+      <div id="adminTools" class="hidden">
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+        <label class="field">
+          <span>Override sync URL (optional)</span>
+          <input type="text" id="endpointInput" placeholder="Leave blank to use the built-in sync">
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn primary" id="settingsSave">Save</button>
+        </div>
+        <button type="button" class="btn ghost full" id="testSyncBtn" style="margin-top:8px;">Test connection</button>
+
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;">
+        <div class="card-head" style="color:var(--red);">Reset salesperson data</div>
+        <p class="hint">Permanently delete every check-in, quote, order and trail point for <b id="clearSpName"></b> from the shared Sheet. This cannot be undone.</p>
+        <button type="button" class="btn ghost full" id="clearDataBtn" style="color:var(--red);border-color:var(--red-soft);">Reset data for this salesperson</button>
+      </div>
     </div>
   </div>
 
@@ -63,7 +70,7 @@
             <text id="visitRingNum" x="50" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">0</text>
             <text x="50" y="63" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.65)">of 5</text>
           </svg>
-          <div class="ring-label">Visits today</div>
+          <div class="ring-label">Visits today<span class="ring-sub">of 5 target</span></div>
         </div>
         <div class="ring-stat">
           <svg viewBox="0 0 100 100" class="ring-svg">
@@ -72,7 +79,7 @@
             <text id="newCustRingNum" x="50" y="47" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">0</text>
             <text x="50" y="63" text-anchor="middle" font-size="9.5" font-weight="600" fill="rgba(255,255,255,.65)">of 5</text>
           </svg>
-          <div class="ring-label">New customers<br>this month</div>
+          <div class="ring-label">New customers<span class="ring-sub">this month · of 5</span></div>
         </div>
       </div>
       <span id="visitCountLabel" class="hidden">0/5</span><span id="newCustLabel" class="hidden">0/5</span>
@@ -82,13 +89,14 @@
 
     <div class="cal-card" id="calCard">
       <div class="wk-head">
-        <h3><i data-lucide="calendar-check-2"></i>This week</h3>
-        <button type="button" class="wk-apply" id="wkApplyBtn"><i data-lucide="calendar-plus"></i>Apply MC / leave</button>
+        <h3>This week</h3>
+        <div class="wk-links">
+          <button type="button" class="wk-link" id="wkApplyBtn">Apply MC / leave</button>
+          <span class="wk-sep">·</span>
+          <button type="button" class="wk-link wk-seemonth" id="calToggleBtn">Full month <i data-lucide="chevron-right"></i></button>
+        </div>
       </div>
       <div id="wkStrip" class="wk-strip"></div>
-      <p class="wk-hint">Tap a day to mark MC, leave or off day.</p>
-      <hr class="wk-divider">
-      <button type="button" class="wk-seemonth" id="calToggleBtn">See full month <i data-lucide="chevron-right"></i></button>
 
       <div id="calExpandedBody" class="cal-expanded-body hidden">
         <div class="cal-header-row">
@@ -114,7 +122,7 @@
       </div>
     </div>
 
-    <h2 class="section-title">Log a customer touchpoint</h2>
+    <h2 class="section-title" style="margin-top:14px;">Log a touchpoint</h2>
     <form id="logForm" class="card">
 
       <label class="field autocomplete-field">
@@ -123,12 +131,7 @@
         <div id="custSuggestions" class="suggestions hidden"></div>
       </label>
       <div id="custStatus" class="cust-status hidden"></div>
-      <div id="followUpWrap" class="field">
-        <span>Notes (optional)</span>
-        <textarea id="followUpNote" rows="2" placeholder="e.g. Interested in bulk cement, wants quotation by Friday, needs credit application form"></textarea>
-      </div>
-
-      <span class="field-label">How did you reach them?</span>
+      <span class="field-label chan-label">How did you reach them?</span>
       <div class="chan-grid">
         <button type="button" class="chan-btn" data-channel="Visit"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="footprints" aria-hidden="true" class="lucide lucide-footprints"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg><span>Visit</span></button>
         <button type="button" class="chan-btn" data-channel="Call In"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="phone-incoming" aria-hidden="true" class="lucide lucide-phone-incoming"><path d="M16 2v6h6"></path><path d="m22 2-6 6"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg><span>Call In</span></button>
@@ -151,9 +154,14 @@
         <div id="proofPreviewWrap" class="preview-strip hidden"></div>
       </div>
 
+      <div id="followUpWrap" class="field">
+        <span>Notes (optional)</span>
+        <textarea id="followUpNote" rows="2" placeholder="Add a note (optional)" aria-label="Notes (optional)"></textarea>
+      </div>
+
       <label class="checkbox-row" id="quoteToggleWrap">
         <input type="checkbox" id="wantQuote">
-        <span>Also log a quotation for this customer</span>
+        <span>＋ Quotation</span>
       </label>
       <div id="quoteBlock" class="subblock hidden">
         <div class="toggle-row">
@@ -170,7 +178,7 @@
 
       <label class="checkbox-row" id="orderToggleWrap">
         <input type="checkbox" id="wantOrder">
-        <span>Also place an order for this customer</span>
+        <span>＋ Order</span>
       </label>
       <div id="orderBlock" class="subblock hidden">
         <button type="button" id="reorderBtn" class="btn ghost full hidden" style="margin-bottom:12px;"></button>
@@ -710,13 +718,15 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 @keyframes splashPop{from{transform:scale(.6);opacity:0;}to{transform:scale(1);opacity:1;}}
 @keyframes splashFade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 
-.hero-card{background:var(--emc-navy);border-radius:var(--radius);padding:18px 16px 14px;margin-top:4px;margin-bottom:14px;color:#fff;}
-.hero-greet{font-size:16px;font-weight:800;letter-spacing:.1px;}
-.hero-date{font-size:12px;font-weight:500;color:rgba(255,255,255,.65);margin-top:2px;margin-bottom:14px;}
-.ring-row{display:flex;gap:10px;}
-.ring-stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;}
-.ring-svg{width:84px;height:84px;}
-.ring-label{margin-top:4px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.75);text-align:center;line-height:1.3;}
+.hero-card{background:var(--emc-navy);border-radius:14px;padding:12px 14px;margin-top:0;margin-bottom:10px;color:#fff;}
+.hero-greet{font-size:15px;font-weight:800;letter-spacing:.1px;}
+.hero-date{font-size:11px;font-weight:500;color:rgba(255,255,255,.65);margin-top:1px;margin-bottom:10px;}
+.ring-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ring-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;display:flex;flex-direction:row;align-items:center;gap:10px;}
+.ring-svg{width:44px;height:44px;flex:none;}
+.ring-svg text:not([id]){display:none;}
+.ring-label{font-size:12px;font-weight:700;color:#fff;text-align:left;line-height:1.25;}
+.ring-sub{display:block;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.65);}
 
 .bottomnav{overflow:visible;}
 .navbtn-fab{position:relative;padding-top:0;justify-content:flex-start;}
@@ -764,12 +774,19 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .card-head{font-weight:700;font-size:14px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--ink);}
 .hidden{display:none !important;}
 
-.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:14px;position:relative;}
+.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:12px;position:relative;}
 .field-label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:8px;}
 .field input[type=text],.field input[type=number],.field input[type=file],.field input[type=date],.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink);background:var(--bg);font-weight:400;font-family:inherit;}
 .field textarea{resize:vertical;}
-.checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;margin:16px 0 10px;}
-.checkbox-row input{width:16px;height:16px;}
+.checkbox-row{display:inline-flex;position:relative;align-items:center;cursor:pointer;margin:4px 6px 4px 0;}
+.checkbox-row span{border:1px dashed #c5cad1;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--muted);}
+.checkbox-row input:checked + span{background:var(--brand);border:1px solid var(--brand);color:#fff;}
+#followUpWrap{margin:10px 0 4px;}
+#followUpWrap > span{display:none;}
+#followUpNote{height:42px;min-height:42px;resize:none;transition:height .15s;}
+#followUpNote:focus{height:84px;}
+#logForm > button[type=submit]{position:sticky;bottom:84px;z-index:6;margin-top:14px;padding:14px;font-size:15px;box-shadow:0 4px 12px rgba(21,43,69,.25);}
+.checkbox-row input{position:absolute;opacity:0;width:1px;height:1px;}
 
 .autocomplete-field{position:relative;}
 .suggestions{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:4px;max-height:220px;overflow-y:auto;z-index:15;box-shadow:0 8px 20px rgba(0,0,0,.08);}
@@ -783,9 +800,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .core-star-icon{width:12px;height:12px;color:var(--amber);vertical-align:-2px;fill:var(--amber);}
 .cust-status.new{background:var(--green-soft);color:var(--green);}
 
-.chan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;}
-.chan-btn{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:11.5px;font-weight:600;cursor:pointer;transition:background .12s,color .12s;}
-.chan-btn i,.chan-btn svg{width:15px;height:15px;color:var(--muted);flex:none;}
+.chan-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:4px 0 12px;}
+.chan-label{display:none;}
+.chan-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0 6px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:10px;font-weight:600;cursor:pointer;transition:background .12s,color .12s;}
+.chan-btn i,.chan-btn svg{width:16px;height:16px;color:var(--muted);flex:none;}
 .chan-btn.selected{border-color:var(--brand);background:var(--brand);color:#fff;}
 .chan-btn.selected i,.chan-btn.selected svg{color:#fff;}
 
@@ -831,6 +849,18 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 #missedCustomers .entry-avatar{width:32px;height:32px;font-size:11px;}
 #missedCustomers .entry-top{font-size:12.5px;align-items:center;}
 #missedCustomers .entry-tag{flex:none;align-self:center;white-space:nowrap;font-size:9.5px;padding:2px 7px;border-radius:5px;line-height:1.4;}
+.act-row{border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:10px 12px;align-items:center;gap:10px;}
+.act-row:last-child{border-bottom:none;}
+.act-time{font-size:11px;color:var(--muted);font-weight:600;width:36px;flex:none;}
+.act-name{font-size:13px;font-weight:600;line-height:1.25;}
+.act-row .entry-notes{margin-top:1px;font-size:11px;}
+.act-row .entry-top{align-items:center;}
+.act-row .entry-tag{align-self:center;}
+.act-row .entry-extra-row{margin-top:3px;}
+.act-row .entry-thumb,.act-row .entry-icon{width:30px;height:30px;}
+#logList{gap:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+#logList > .empty{padding:14px;margin:0;text-align:center;}
+.entry-tag.ch-visit{background:var(--brand);color:#fff;}
 .entry-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap;}
 .entry-tag.new{background:var(--green-soft);color:var(--green);}
 .entry-meta{font-size:11.5px;color:var(--muted);margin-top:3px;}
@@ -943,26 +973,25 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .cal-subheading{font-size:13px;font-weight:700;margin:16px 0 8px;color:var(--ink);}
 
 /* --- Week strip (This week) --- */
-.wk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
-.wk-head h3{font-size:15px;margin:0;font-weight:700;display:flex;align-items:center;gap:6px;}
-.wk-head h3 i{width:16px;height:16px;color:var(--brand);}
-.wk-apply{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-soft);border-radius:20px;padding:7px 12px;cursor:pointer;white-space:nowrap;}
-.wk-apply i{width:13px;height:13px;}
-.wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
-.wk-day{border-radius:10px;padding:9px 1px 8px;text-align:center;cursor:pointer;background:var(--card);border:1px solid var(--line);position:relative;}
-.wk-day .wk-dname{font-size:9.5px;color:var(--muted);font-weight:600;margin-bottom:5px;display:block;}
-.wk-day .wk-dnum{font-size:14px;font-weight:700;color:var(--ink);display:block;}
-.wk-day .wk-stat{margin-top:6px;height:17px;display:flex;align-items:center;justify-content:center;}
-.wk-day.empty{background:repeating-linear-gradient(45deg, var(--off-soft), var(--off-soft) 4px, var(--card) 4px, var(--card) 8px);border-style:dashed;}
+.cal-card{padding:10px 10px 10px;margin-bottom:10px;}
+.wk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.wk-head h3{font-size:13px;margin:0;font-weight:700;}
+.wk-links{display:flex;align-items:center;gap:6px;}
+.wk-sep{color:var(--muted);font-size:11px;}
+.wk-link{background:none;border:none;padding:2px 0;font-size:11.5px;font-weight:600;color:var(--brand-ink);cursor:pointer;display:inline-flex;align-items:center;gap:2px;}
+.wk-link i,.wk-link svg{width:13px;height:13px;transition:transform .15s;}
+.wk-seemonth.open i,.wk-seemonth.open svg{transform:rotate(90deg);}
+.wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.wk-day{border-radius:8px;padding:5px 0;text-align:center;cursor:pointer;background:var(--card);border:1px solid var(--line);position:relative;}
+.wk-day .wk-dname{font-size:9.5px;color:var(--muted);font-weight:600;display:block;}
+.wk-day .wk-dnum{font-size:13px;font-weight:700;color:var(--ink);display:block;margin-top:1px;}
+.wk-day .wk-stat{margin-top:2px;height:15px;display:flex;align-items:center;justify-content:center;}
+.wk-day.empty{background:repeating-linear-gradient(45deg, var(--off-soft), var(--off-soft) 3px, var(--card) 3px, var(--card) 6px);border-style:dashed;}
 .wk-day.empty .wk-dname, .wk-day.empty .wk-dnum{color:var(--muted);}
-.wk-badge{width:17px;height:17px;border-radius:50%;background:var(--brand);color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;}
-.wk-off-chip{font-size:8px;font-weight:700;letter-spacing:.2px;color:var(--muted);background:var(--off-soft);border-radius:5px;padding:2px 5px;}
-.wk-day.today{border:1.5px solid var(--brand);box-shadow:0 0 0 2px var(--brand-soft) inset;}
-.wk-hint{font-size:11px;color:var(--muted);margin:10px 0 0;}
-.wk-divider{border:none;border-top:1px solid var(--line);margin:12px 0;}
-.wk-seemonth{display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--brand);cursor:pointer;background:none;border:none;width:100%;padding:2px 0;}
-.wk-seemonth i{width:14px;height:14px;transition:transform .15s;}
-.wk-seemonth.open i{transform:rotate(90deg);}
+.wk-badge{width:15px;height:15px;border-radius:50%;background:var(--brand);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto;}
+.wk-off-chip{font-size:8px;font-weight:700;letter-spacing:.2px;color:var(--muted);background:var(--off-soft);border-radius:5px;padding:1px 4px;}
+.wk-day.today{border:1.5px solid var(--brand);}
+#calExpandedBody{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);}
 .attendance-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .attendance-hit-rate{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:2px;}
 .attendance-hit-rate .value{font-size:26px;font-weight:800;color:var(--ink);}
@@ -1034,6 +1063,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   const monthKey = () => new Date().toISOString().slice(0,7);
 
   function sp(){ return document.getElementById('spSelect').value; }
+  function tc(s){ return String(s||'').toLowerCase().replace(/(^|[\s(\-\/])([a-z])/g,(m,p,ch)=>p+ch.toUpperCase()); }
 
   function greetingWord(){
     const h = new Date().getHours();
@@ -1178,9 +1208,18 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     document.getElementById('endpointInput').value = override;
     document.getElementById('syncStatus').textContent = override ? 'Using a custom override URL.' : 'Using the built-in sync (no setup needed).';
     document.getElementById('clearSpName').textContent = sp();
+    document.getElementById('adminTools').classList.add('hidden');
+    document.getElementById('adminUnlockBtn').classList.remove('hidden');
     document.getElementById('settingsModal').classList.remove('hidden');
   });
   const ADMIN_PIN = '2580'; // change this to whatever PIN you want to keep for yourself
+  document.getElementById('adminUnlockBtn').addEventListener('click', ()=>{
+    const pin = prompt('Enter the admin PIN to open admin tools:');
+    if(pin === null) return;
+    if(pin !== ADMIN_PIN){ alert('Incorrect PIN.'); return; }
+    document.getElementById('adminTools').classList.remove('hidden');
+    document.getElementById('adminUnlockBtn').classList.add('hidden');
+  });
   document.getElementById('clearDataBtn').addEventListener('click', async ()=>{
     const enteredPin = prompt('This action is restricted to the admin. Enter the PIN to continue:');
     if(enteredPin === null) return;
@@ -1764,15 +1803,15 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       const photoThumb = r.PhotoUrl ? r.PhotoUrl.split(',')[0].trim() : '';
 
       return `
-      <div class="entry${hasOrder?' clickable-entry':''}" ${hasOrder?`data-idx="${idx}"`:''}>
+      <div class="entry act-row${hasOrder?' clickable-entry':''}" ${hasOrder?`data-idx="${idx}"`:''}>
         ${(r._local && r._local.photos && r._local.photos[0]) ? `<img class="entry-thumb" src="${r._local.photos[0]}">`
           : photoThumb ? `<a href="${photoThumb}" target="_blank" class="entry-icon" style="text-decoration:none;"><i data-lucide="image"></i></a>`
-          : `<div class="entry-icon"><i data-lucide="map-pin"></i></div>`}
+          : ''}
+        <span class="act-time">${new Date(r.Timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false})}</span>
         <div class="entry-body">
-          <div class="entry-top"><span>${r.Customer}${CUSTOMER_INFO[r.Customer] && CUSTOMER_INFO[r.Customer].core ? ' <i data-lucide="star" class="core-star-icon"></i>' : ''}</span><span class="entry-tag${isNew?' new':''}">${r.Channel}${isNew?' · New':''}</span></div>
-          <div class="entry-meta">${new Date(r.Timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}${r.Lat ? ' · '+parseFloat(r.Lat).toFixed(3)+', '+parseFloat(r.Lng).toFixed(3) : ''}</div>
+          <div class="entry-top"><span class="act-name">${tc(r.Customer)}${CUSTOMER_INFO[r.Customer] && CUSTOMER_INFO[r.Customer].core ? ' <i data-lucide="star" class="core-star-icon"></i>' : ''}</span><span class="entry-tag${isNew?' new':''}${r.Channel==='Visit'?' ch-visit':''}">${r.Channel}${isNew?' · New':''}</span></div>
           ${(hasQuote || hasOrder) ? `<div class="entry-extra-row">${hasQuote?'<span class="extra-badge">Quote attached</span>':''}${hasOrder?(orderCancelled?`<span class="extra-badge" style="background:var(--red-soft);color:var(--red);">Order cancelled</span>`:`<span class="extra-badge">Order: ${fmtRM(parseFloat(orderAmount)||0)} &middot; tap for details</span>`):''}</div>` : ''}
-          ${r.FollowUpNotes ? `<div class="entry-notes">📝 ${r.FollowUpNotes}</div>` : ''}
+          ${r.FollowUpNotes ? `<div class="entry-notes">${r.FollowUpNotes}</div>` : ''}
         </div>
         <button type="button" class="entry-delete-btn" data-del-idx="${idx}" title="Delete this entry"><i data-lucide="trash-2"></i></button>
       </div>`;
@@ -1935,7 +1974,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       const num = `<text class="pin-num" x="${x}" y="${y}" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff">${stopNo}</text>`;
       const anc = x>w*0.66 ? 'end' : (x<w*0.34 ? 'start' : 'middle');
       const tx = anc==='end' ? x+9 : (anc==='start' ? x-9 : x);
-      const text = `<text x="${tx}" y="${(y-14).toFixed(1)}" font-size="8" font-weight="600" text-anchor="${anc}" fill="var(--ink)">${safeName.length>18?safeName.slice(0,17)+'…':safeName}</text>`;
+      const text = `<text x="${tx}" y="${(y-14).toFixed(1)}" font-size="8" font-weight="600" text-anchor="${anc}" fill="var(--ink)">${tc(safeName).length>18?tc(safeName).slice(0,17)+'…':tc(safeName)}</text>`;
       return circle + num + text;
     }).join('');
     svg.innerHTML = `<path d="${path}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>${dots}`;
@@ -1954,7 +1993,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       <div class="entry">
         <div class="stop-num">${i+1}</div>
         <div class="entry-body">
-          <div class="entry-top"><span>${p.label}</span><span class="entry-meta">${new Date(p.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div>
+          <div class="entry-top"><span>${tc(p.label)}</span><span class="entry-meta">${new Date(p.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div>
           ${dwellMin!==null ? `<div class="entry-meta">Here for about ${dwellMin} min before moving on</div>` : `<div class="entry-meta">Most recent stop</div>`}
         </div>
       </div>`;
@@ -2050,7 +2089,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const creditHeading = document.querySelector('#creditUtilSection h2.section-title');
     if(creditHeading) creditHeading.textContent = `${spName}'s credit utilization`;
     const creditHint = document.querySelector('#creditUtilSection p.hint');
-    if(creditHint) creditHint.textContent = `Core customers must reach ≥30% utilization · Non-core customers must reach ≥10% utilization.`;
+    if(creditHint) creditHint.textContent = `Targets: core ≥30% · non-core ≥10%.`;
 
     // Land directly on the real Dashboard tab — same look, same data, nothing rebuilt.
     document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
@@ -2298,8 +2337,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     body.classList.toggle('hidden');
     btn.classList.toggle('open', opening);
     btn.innerHTML = opening
-      ? 'Hide full month <i data-lucide="chevron-right"></i>'
-      : 'See full month <i data-lucide="chevron-right"></i>';
+      ? 'Hide month <i data-lucide="chevron-right"></i>'
+      : 'Full month <i data-lucide="chevron-right"></i>';
     lucide.createIcons();
     if(opening) renderCalendar(); // becoming expanded — make sure it's freshly rendered
   });
@@ -2762,7 +2801,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       <div class="entry">
         <div class="entry-avatar ${avatarColorClass(c)}">${initialsOf(c)}</div>
         <div class="entry-body">
-          <div class="entry-top"><span>${c}</span>${isCore ? `<span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span>` : ''}</div>
+          <div class="entry-top"><span>${tc(c)}</span>${isCore ? `<span class="entry-tag" style="background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);">CORE</span>` : ''}</div>
         </div>
       </div>`;
     }).join('') + (remaining > 0
