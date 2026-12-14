@@ -256,6 +256,9 @@
       </div></div>
   </section>
 
+  <!-- TEAM TAB (managers with more than one salesperson) -->
+  <section id="tab-team" class="tab"></section>
+
   <!-- TRAIL TAB -->
   <section id="tab-trail" class="tab">
     <h2 class="section-title">Trail</h2>
@@ -1056,6 +1059,33 @@ button,input,select,textarea{font-family:inherit;}
 .wk-day.today{border:1.5px solid var(--brand);}
 #calExpandedBody{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);}
 
+/* ---- Manager Team page ---- */
+.team-head{font-size:17px;font-weight:600;color:var(--ink);margin:2px 0 2px;}
+.team-sub{font-size:13px;color:var(--muted);margin:0 0 12px;}
+.team-kpis{display:flex;gap:8px;margin-bottom:14px;}
+.team-kpi{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+.team-kpi .t{font-size:12px;color:var(--muted);font-weight:500;}
+.team-kpi .n{font-size:22px;font-weight:600;color:var(--ink);line-height:1.2;}
+.team-kpi .n.bad{color:var(--red);}
+.team-list-t{font-size:12px;letter-spacing:.6px;color:var(--muted);font-weight:600;margin:0 0 8px;text-transform:uppercase;}
+.team-row{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer;color:inherit;}
+.team-row:active{background:var(--brand-soft);}
+.team-row-top{display:flex;align-items:center;gap:12px;}
+.team-row .mgr-av{width:38px;height:38px;font-size:13px;}
+.team-row-t{flex:1;min-width:0;}
+.team-row-t b{display:block;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.team-row-t span{font-size:12px;color:var(--muted);}
+.team-row-t span em{font-style:normal;color:var(--red);font-weight:600;}
+.team-row-r{text-align:right;flex:none;}
+.team-row-r .pct{font-size:16px;font-weight:600;color:var(--ink);line-height:1.2;}
+.team-row-r .pct.bad{color:var(--red);}
+.team-chev{color:var(--muted);flex:none;font-size:18px;line-height:1;}
+.team-bar{height:5px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden;}
+.team-bar i{display:block;height:100%;border-radius:3px;background:var(--brand);}
+.team-bar i.bad{background:var(--red);}
+.mgr-back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--brand-ink);font-size:14px;font-weight:600;padding:6px 4px;margin:0 0 6px;cursor:pointer;}
+.trail-who{margin-bottom:10px;}
+.trail-who select{width:100%;}
 .mgr-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:6px;}
 .mgr-person{padding:14px 14px 4px;margin-bottom:4px;}
 .mgr-who{display:flex;align-items:center;gap:12px;}
@@ -1630,9 +1660,14 @@ button,input,select,textarea{font-family:inherit;}
   }
   if(managerCode && MANAGER_MAP[managerCode] && MANAGER_MAP[managerCode].length){
     managerMode = true;
-    managedSp = MANAGER_MAP[managerCode][0]; // first salesperson for now; extend later for multiple
+    managedSp = MANAGER_MAP[managerCode][0]; // starts on the first person; with several, the Team page lets the manager pick
+    // A manager only ever sees their own team: the dropdown lists just them, and is hidden (the Team page replaces it).
+    spSelect.innerHTML = '';
+    MANAGER_MAP[managerCode].forEach(x=>{ const o=document.createElement('option'); o.value=x; o.textContent=SALESPERSON_NAMES[x]||x; spSelect.appendChild(o); });
     spSelect.value = managedSp;
+    spSelect.classList.add('hidden');
   }
+  const multiTeam = managerMode && MANAGER_MAP[managerCode].length > 1;
 
   document.querySelectorAll('.navbtn').forEach(btn=>{
     btn.addEventListener('click', async ()=>{
@@ -1643,7 +1678,8 @@ button,input,select,textarea{font-family:inherit;}
       await refreshSharedData();
       if(btn.dataset.tab==='tab-log'){ renderLog(); renderCalendar(); }
       if(btn.dataset.tab==='tab-dashboard'){ renderCharts(); renderNewCustomers(); renderMissedCustomers(); renderAttendanceStats(); if(getEndpoint()) fetchTeamActivity(); }
-      if(btn.dataset.tab==='tab-trail') renderTrail();
+      if(btn.dataset.tab==='tab-trail'){ if(multiTeam) updateTrailWho(); renderTrail(); }
+      if(btn.dataset.tab==='tab-team') renderTeamPage();
     });
   });
 
@@ -2359,8 +2395,16 @@ button,input,select,textarea{font-family:inherit;}
     person.className = 'mgr-card mgr-person';
     person.innerHTML = `<div class="mgr-who"><div class="mgr-av">${initialsOf(spName)}</div><div class="mgr-who-t"><b>${nm(spName)}</b><span>${managedSp}</span></div><div class="mgr-ro">Read-only</div></div>`;
     if(monthBar){ monthBar.classList.add('in-person'); person.appendChild(monthBar); }
+    if(multiTeam){
+      const back = document.createElement('button');
+      back.type='button'; back.className='mgr-back'; back.id='mgrBack';
+      back.innerHTML='<span aria-hidden="true">‹</span> Team';
+      back.addEventListener('click', ()=> document.querySelector('.navbtn[data-tab="tab-team"]').click());
+      tabDash.prepend(back);
+    }
     const overview = document.createElement('div'); overview.id = 'mgrOverview';
     tabDash.prepend(overview); tabDash.prepend(person);
+    const backEl = document.getElementById('mgrBack'); if(backEl) tabDash.prepend(backEl);
 
     // Fix salesperson-first-person wording ("Your...", "switch salesperson at the
     // top") that doesn't make sense when a manager is viewing someone else's data.
@@ -2369,10 +2413,21 @@ button,input,select,textarea{font-family:inherit;}
     const creditHint = document.querySelector('#creditUtilSection p.hint');
     if(creditHint) creditHint.textContent = `Targets: core ≥30% · non-core ≥10%.`;
 
+    if(multiTeam){
+      // Several salespeople: the Team page is home. The Dashboard is reached by tapping a person.
+      setupTeamNav();
+      mgrOwnAvatar();
+      document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+      document.querySelector('.navbtn[data-tab="tab-team"]').classList.add('active');
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.getElementById('tab-team').classList.add('active');
+      renderTeamPage();
+    } else {
     // Land directly on the real Dashboard tab — same look, same data, nothing rebuilt.
     document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
     document.querySelector('.navbtn[data-tab="tab-dashboard"]').classList.add('active');
     document.getElementById('tab-dashboard').classList.add('active');
+    }
 
     await refreshSharedData();
     renderCharts();
@@ -2400,6 +2455,141 @@ button,input,select,textarea{font-family:inherit;}
     renderManagerOverview();
 
     lucide.createIcons();
+  }
+
+  // ---------- Manager Team page (several salespeople) ----------
+  function setupTeamNav(){
+    if(document.querySelector('.navbtn[data-tab="tab-team"]')) return;
+    const nav = document.querySelector('.bottomnav');
+    const dashBtn = document.querySelector('.navbtn[data-tab="tab-dashboard"]');
+    const b = document.createElement('button');
+    b.className = 'navbtn'; b.dataset.tab = 'tab-team';
+    b.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Team</span>';
+    nav.insertBefore(b, nav.firstChild);
+    dashBtn.classList.add('hidden');
+    b.addEventListener('click', async ()=>{
+      document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('tab-team').classList.add('active');
+      renderTeamPage();
+    });
+    // The generic nav handler (registered earlier) is not attached to this new button; the line above covers it.
+  }
+
+  // Attendance, visits today and flagged visits for ONE salesperson, this month.
+  function teamStatsFor(code){
+    const prev = spSelect.value;
+    spSelect.value = code;
+    try{
+      const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+      const counts = calDayCounts(), leaveMap = calLeaveMap();
+      const todayK = todayKey(), daysInMonth = new Date(y, m+1, 0).getDate();
+      let met=0, partial=0, zero=0;
+      for(let d=1; d<=daysInMonth; d++){
+        const k = dateKey(y,m,d);
+        if(k > todayK) continue;
+        if(leaveMap[k]) continue;
+        const c = counts[k] || 0;
+        if(c===0 && NON_WORKING_DAYS.includes(new Date(y,m,d).getDay())) continue;
+        if(k === todayK && c < VISIT_TARGET) continue;
+        if(c >= VISIT_TARGET) met++; else if(c >= 1) partial++; else zero++;
+      }
+      const working = met+partial+zero;
+      const pct = working>0 ? Math.round(met/working*100) : null;
+      const rows = mySheetCheckins() || [];
+      const flagged = rows.filter(r=> String(r.Timestamp||'').slice(0,7)===monthKey() && String(r.FollowUpNotes||'').includes('SUSPICIOUS')).length;
+      const behind = pct!==null && pct < ATTENDANCE_GOAL_PCT;
+      return { code, name: SALESPERSON_NAMES[code]||code, pct, working, visitsToday: counts[todayK]||0, flagged, behind, attention: behind || flagged>0 };
+    } finally { spSelect.value = prev; }
+  }
+
+  async function renderTeamPage(){
+    const tab = document.getElementById('tab-team'); if(!tab) return;
+    if(!tab.dataset.built) tab.innerHTML = '<p class="empty">Loading…</p>';
+    await refreshSharedData();
+    const codes = MANAGER_MAP[managerCode] || [];
+    const list = codes.map(teamStatsFor);
+    list.sort((a,b)=> (b.attention-a.attention) || ((a.pct===null?101:a.pct)-(b.pct===null?101:b.pct)) || a.name.localeCompare(b.name));
+    const visitsTotal = list.reduce((n,x)=>n+x.visitsToday,0);
+    const need = list.filter(x=>x.attention).length;
+    const good = list.filter(x=>!x.attention && x.pct!==null).length;
+    const monthName = new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+    tab.innerHTML = `
+      <p class="team-head">Your team</p>
+      <p class="team-sub">${list.length} salespeople · ${monthName}</p>
+      <div class="team-kpis">
+        <div class="team-kpi"><div class="t">Visits today</div><div class="n">${visitsTotal}</div></div>
+        <div class="team-kpi"><div class="t">Need a look</div><div class="n ${need?'bad':''}">${need}</div></div>
+        <div class="team-kpi"><div class="t">On track</div><div class="n">${good}</div></div>
+      </div>
+      <p class="team-list-t">People · needs attention first</p>
+      ${list.map(x=>{
+        const chip = x.pct===null ? '<span class="mgr-chip neutral">No data yet</span>' : x.behind ? '<span class="mgr-chip bad">Behind</span>' : '<span class="mgr-chip ok">On track</span>';
+        const sub = `${x.code} · ${x.visitsToday} visit${x.visitsToday===1?'':'s'} today` + (x.flagged ? ` · <em>${x.flagged} flagged</em>` : '');
+        return `<button type="button" class="team-row" data-code="${x.code}">
+          <div class="team-row-top">
+            <div class="mgr-av">${initialsOf(x.name)}</div>
+            <div class="team-row-t"><b>${nm(x.name)}</b><span>${sub}</span></div>
+            <div class="team-row-r"><div class="pct ${x.behind?'bad':''}">${x.pct===null?'—':x.pct+'%'}</div>${chip}</div>
+            <span class="team-chev" aria-hidden="true">›</span>
+          </div>
+          <div class="team-bar"><i class="${x.behind?'bad':''}" style="width:${x.pct===null?0:Math.min(100,x.pct)}%"></i></div>
+        </button>`;
+      }).join('')}`;
+    tab.dataset.built = '1';
+    tab.querySelectorAll('.team-row').forEach(b=> b.addEventListener('click', ()=> openTeamPerson(b.dataset.code)));
+  }
+
+  function updateMgrPerson(){
+    const name = SALESPERSON_NAMES[managedSp] || managedSp;
+    const who = document.querySelector('.mgr-person .mgr-who');
+    if(who) who.innerHTML = `<div class="mgr-av">${initialsOf(name)}</div><div class="mgr-who-t"><b>${nm(name)}</b><span>${managedSp}</span></div><div class="mgr-ro">Read-only</div>`;
+    const creditHeading = document.querySelector('#creditUtilSection h2.section-title');
+    if(creditHeading) creditHeading.textContent = `${name}'s credit utilization`;
+    updateHeaderIdentity();
+    mgrOwnAvatar();
+  }
+
+  function mgrOwnAvatar(){
+    // With several people, the header avatar is the manager's own; the person card says who is on screen.
+    const av = document.getElementById('spAvatar');
+    if(av && multiTeam) av.textContent = initialsOf(MANAGER_NAMES[managerCode] || managerCode);
+  }
+
+  async function showTeamPerson(code){
+    spSelect.value = code; managedSp = code;
+    updateMgrPerson();
+    await refreshSharedData();
+    renderCharts(); renderNewCustomers(); renderMissedCustomers(); renderAttendanceStats();
+    if(getEndpoint()) await fetchTeamActivity();
+    updateManagerMonthSummaries(); updateManagerTeamSummary(); renderManagerOverview();
+    lucide.createIcons();
+  }
+
+  async function openTeamPerson(code){
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-dashboard').classList.add('active');
+    window.scrollTo(0,0);
+    await showTeamPerson(code);
+  }
+
+  // Trail has no person picker of its own, so managers with several people get one here.
+  function updateTrailWho(){
+    let box = document.getElementById('trailWho');
+    if(!box){
+      box = document.createElement('div'); box.id='trailWho'; box.className='trail-who';
+      box.innerHTML = '<label class="field"><span>Salesperson</span><select id="trailWhoSel"></select></label>';
+      const tab = document.getElementById('tab-trail');
+      tab.insertBefore(box, tab.querySelector('.hint').nextSibling);
+      box.querySelector('select').addEventListener('change', async e=>{
+        spSelect.value = e.target.value; managedSp = e.target.value; updateMgrPerson();
+        await refreshSharedData(); renderTrail();
+      });
+    }
+    const sel = box.querySelector('select');
+    sel.innerHTML = (MANAGER_MAP[managerCode]||[]).map(c=>`<option value="${c}">${nm(SALESPERSON_NAMES[c]||c)}</option>`).join('');
+    sel.value = managedSp;
   }
 
   function mgrTodayInfo(){
