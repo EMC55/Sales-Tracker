@@ -209,7 +209,7 @@
   <!-- TRAIL TAB -->
   <section id="tab-trail" class="tab">
     <h2 class="section-title">Trail</h2>
-    <p class="hint">Track where you've been, like a Strava trail for customer visits — pick a date to trace back.</p>
+    <p class="hint">Your route and customer stops for the selected date.</p>
     <label class="field">
       <span>Viewing date</span>
       <input type="date" id="trailDateInput" max="2026-08-22">
@@ -709,7 +709,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 @keyframes splashPop{from{transform:scale(.6);opacity:0;}to{transform:scale(1);opacity:1;}}
 @keyframes splashFade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 
-.hero-card{background:var(--emc-navy);border-radius:var(--radius);padding:18px 16px 14px;margin-top:4px;color:#fff;}
+.hero-card{background:var(--emc-navy);border-radius:var(--radius);padding:18px 16px 14px;margin-top:4px;margin-bottom:14px;color:#fff;}
 .hero-greet{font-size:16px;font-weight:800;letter-spacing:.1px;}
 .hero-date{font-size:12px;font-weight:500;color:rgba(255,255,255,.65);margin-top:2px;margin-bottom:14px;}
 .ring-row{display:flex;gap:10px;}
@@ -765,7 +765,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 
 .field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:14px;position:relative;}
 .field-label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:8px;}
-.field input[type=text],.field input[type=number],.field input[type=file],.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink);background:var(--bg);font-weight:400;font-family:inherit;}
+.field input[type=text],.field input[type=number],.field input[type=file],.field input[type=date],.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink);background:var(--bg);font-weight:400;font-family:inherit;}
 .field textarea{resize:vertical;}
 .checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;margin:16px 0 10px;}
 .checkbox-row input{width:16px;height:16px;}
@@ -782,10 +782,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .core-star-icon{width:12px;height:12px;color:var(--amber);vertical-align:-2px;fill:var(--amber);}
 .cust-status.new{background:var(--green-soft);color:var(--green);}
 
-.chan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
-.chan-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:10.5px;font-weight:600;cursor:pointer;}
-.chan-btn i{width:18px;height:18px;color:var(--brand);}
-.chan-btn.selected{border-color:var(--brand);background:var(--brand-soft);}
+.chan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;}
+.chan-btn{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:11.5px;font-weight:600;cursor:pointer;transition:background .12s,color .12s;}
+.chan-btn i,.chan-btn svg{width:15px;height:15px;color:var(--muted);flex:none;}
+.chan-btn.selected{border-color:var(--brand);background:var(--brand);color:#fff;}
+.chan-btn.selected i,.chan-btn.selected svg{color:#fff;}
 
 .preview-wrap{margin-bottom:14px;}
 .preview-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
@@ -850,8 +851,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 
 .trail-controls{margin-bottom:14px;}
 .trail-map{padding:12px;}
-.trail-svg{width:100%;height:auto;background:var(--bg);border-radius:10px;}
+.trail-svg{width:100%;height:auto;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:30px 30px;border-radius:10px;}
+.trail-svg text{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;}
+.trail-svg text.pin-num{stroke:none;pointer-events:none;}
+#trailSummary{text-align:center;color:var(--muted);font-size:11.5px;}
+.stop-num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
 #trailEmpty{margin:0;padding:10px 0 2px;}
+#trailList{margin-top:12px;}
 
 .chart-card{padding:14px 12px 10px;}
 .chart-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;margin-bottom:6px;padding:0 4px;}
@@ -1897,17 +1903,23 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       return [x,y];
     };
     let path = pts.map(xy).map(([x,y],i)=> (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
+    let stopNo = 0;
     let dots = pts.map((p,i)=>{
       const [x,y]=xy(p);
-      const r = p.label ? 6 : 3;
-      const fill = p.label ? 'var(--brand)' : 'var(--muted)';
       const safeName = p.label ? p.label.replace(/"/g,'&quot;') : '';
-      const circle = `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#fff" stroke-width="1.5" ${p.label?`class="trail-pin" data-name="${safeName}" data-time="${new Date(p.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}"`:''}/>`;
-      const labelY = y - 10;
-      const text = p.label ? `<text x="${x}" y="${labelY.toFixed(1)}" font-size="8" font-weight="700" text-anchor="middle" fill="var(--ink)">${safeName.length>16?safeName.slice(0,15)+'…':safeName}</text>` : '';
-      return circle + text;
+      if(!p.label){
+        return `<circle cx="${x}" cy="${y}" r="2.5" fill="var(--muted)" stroke="#fff" stroke-width="1"/>`;
+      }
+      stopNo++;
+      const t = new Date(p.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+      const circle = `<circle cx="${x}" cy="${y}" r="9" fill="var(--brand)" stroke="#fff" stroke-width="2" class="trail-pin" data-name="${safeName}" data-time="${t}"/>`;
+      const num = `<text class="pin-num" x="${x}" y="${y}" font-size="9" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#fff">${stopNo}</text>`;
+      const anc = x>w*0.66 ? 'end' : (x<w*0.34 ? 'start' : 'middle');
+      const tx = anc==='end' ? x+9 : (anc==='start' ? x-9 : x);
+      const text = `<text x="${tx}" y="${(y-14).toFixed(1)}" font-size="8" font-weight="600" text-anchor="${anc}" fill="var(--ink)">${safeName.length>18?safeName.slice(0,17)+'…':safeName}</text>`;
+      return circle + num + text;
     }).join('');
-    svg.innerHTML = `<path d="${path}" fill="none" stroke="var(--brand)" stroke-width="2" stroke-dasharray="4 3" opacity="0.6"/>${dots}`;
+    svg.innerHTML = `<path d="${path}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>${dots}`;
 
     svg.querySelectorAll('.trail-pin').forEach(el=>{
       el.style.cursor = 'pointer';
@@ -1921,7 +1933,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       const dwellMin = nextPt ? Math.round((new Date(nextPt.ts)-new Date(p.ts))/60000) : null;
       return `
       <div class="entry">
-        <div class="entry-icon"><i data-lucide="map-pin"></i></div>
+        <div class="stop-num">${i+1}</div>
         <div class="entry-body">
           <div class="entry-top"><span>${p.label}</span><span class="entry-meta">${new Date(p.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span></div>
           ${dwellMin!==null ? `<div class="entry-meta">Here for about ${dwellMin} min before moving on</div>` : `<div class="entry-meta">Most recent stop</div>`}
