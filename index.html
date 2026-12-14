@@ -22,6 +22,25 @@
 </div>
 <script>setTimeout(function(){ var el=document.getElementById('splashScreen'); if(el) el.classList.add('hide'); }, 1400);</script>
 
+<div id="loginScreen" class="login-screen hidden">
+  <div class="login-top">
+    <img id="lgLogo" alt="EMC" class="login-logo">
+    <h1>Sales Tracker</h1>
+    <p>EMUM Capital Sdn Bhd</p>
+  </div>
+  <form id="loginForm" class="login-card" autocomplete="on" novalidate>
+    <label class="login-field"><span>Staff code</span>
+      <input id="lgCode" type="text" name="username" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="For example C020" maxlength="12">
+    </label>
+    <label class="login-field"><span>PIN</span>
+      <input id="lgPin" type="password" name="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Enter your PIN">
+    </label>
+    <div id="lgErr" class="login-err" role="alert"></div>
+    <button type="submit" id="lgBtn" class="login-btn">Sign in</button>
+  </form>
+  <p class="login-foot">Forgot your PIN? Ask your manager.</p>
+</div>
+
 <section id="app">
   <header class="topbar">
     <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEMAAABDCAYAAADHyrhzAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kK1Ow1AYhp8DS/gJBMEEAnHExAxkIAhiaogGRwok61DtWVeztc1pCTcADoHFkRnuYLsF3EhIECguYSEBTU4bcmbKq568ecT7fSBeAGotGMW5dp2O7Ho9ufKJQFDEV1lKdQT8vJfu294/XlXW+mGmgDnQ0F2vB6IO1KOSm4aDktuGb/I0B3FmWF+4JyD6QDNa4GCBVaqNfw+0R8NrZXezEcaX58AqsEuGi0PH3F8qyRiOv2H5wXbBI0zvYOfDdo0n2LqFycx29iepr/2iqgFLgwF8PcOmB9uvsH7194iKbbLY5pCQEDEkRHJKjGIfySEtDjj6BabWPz+CHaivAAAY7ElEQVR4XsVc+68d1XX+9p49M+fca19sbNS0StpEoT+0TVuplapKbVWplfJ71Cr9A/ofVFWTJo1SJW3VprwcQ+pAaJMQTCEJOEpQSGNsMMEQA4YQgiE2T9sY29e+r/OY966+tfeeM+f4XnwNJGzrMnfmnjOz99rr8a1vrUFZa/Fuju7dVLgxL6rGn2k55VkNoAJQAigAO86AlQGwsjzA2nCEvCxgGwWrw520/2Z3aMC2T7riYWyOD+6cw2/++k5lrvjb6w1bAypqFxkGp64aCzQVECk0ZQmdpGigRQBjABct7OFjwJPPvY6nnnoaJ0+fwjgrUFsFqxQUItRexNquJwygUbz+1kMpBcj3gaAAvDZv1/CxP7kW//J3H8O7IwxE4HzDjvO53CvZL20hF/hrHKOxGrkCBoA9/NwIX913AI8dexOrVYy6bqD0AmwUoaYMLaCjCE1Qqna4C7w1x2aE4b5AgXS0SCk0TYRcz4uGvnNhcEJ+UpS702hONqzAoqpKmDhBYw0KBZzPYW/5xo/w7QPP4EJhUKlUBGaMgYVG1Vg0lAQUmprGNLvz7oETC+dnLqsafp40q2DMqtUSjncujKnRFQKf7R5KQYwKCyTA66uwn7nhHvz4xTNYHMcodU+EUNU1mqZGw52LDFQUQSmNhvdoZn2COw9XN+syaBbWNoA3K56L+fjxzoXBe4mku4KIxBxkwtwQC0QJ8PIq7Cev+xYOHVvESG2DmothywZFYxFFMYxRaKgNTSMm4jaQD9DuwIU4fffm4c1lym2vP5zPcPcTgchv/Ddx+e9cGBSCzM3fVBahg5twEUMBJxZhP3nj3Xjy5WVk8Q4Uw8zvipV10kdw9RSESIH2pqkdnPwGK7yCIU5z5j681o2m74IwOLhkhQqxqGx7UwuMGuDUEPYzN38PD//sAvJ4AWWZIdoyB1WXUBH3xoifkEETEQHQPDh/CnvWZ0x71Ev86ySoT4/WriZOvSvod0UYddNA69gZit9UjlENnM1g/+G67+LQz04j7+9ApXqAyoCqQl3xexp1WI6K5HuW2sGfyLgfcaKXLnkDg1j3cvANImTvJ96Wz+ANuo5memhoRgPqBuGEgAtgZIHX1mA/cf1deOjFJYzMNqAxgK0Q2QYRpaZiiR4TQNYJEdQG2nY1K4TuudemjhMMWGJ2iAbIfybCooEGzaARXR6tbDCm7I24wgJx5DSagOr0GuynbrgLh39+DqNoC6AZPj3oEQ/jHeNmhzjLy2jHRssJwhIA5H84UZqjVqKdPNuUmcxqxSyEr8oaxkSyvLICXhsyatyFh19YxBqoEQmgaghSlSXFPlpWUG2EuMxonZ8TYxjTPtHjjVmhbOSBvW+qa4dxNyWM9cZUfI4j2bNxCZwfwX7yC3fgyPElDJsF2N42oKauODFI6Ok6REvAzb8oQZSEFNNHC20VGqqeM8ZLIBjvSsetBMI7LXVHDUuN4k15pJAUnxTJdeqD81JuvC1hdAXBKXI/cgAnM9h/umEvHvrpKTT996Hh7YdDwPjHBFWXo8MmjBZEphzBpKePjYTqrl9Z11gEh8xYvQAs64XEo4UVSdHLuwfSWXM9PH1bwugOCmJAQazAfvr6vTh6/Byq3k4McqA310NZVd48ws462xdRiL5TI3jmgJW/ROjlz91WEx6JwNYPFvJ5BukpzeAVapaihnSFwuv8PBGoFTPhLN+RMAiQcqXx6irs3//bXjxz/AyyaAtKlSCZS5EVI5iIUncTlQUGg1EMqZEkWfRpl6LIaW8QELnIImSfXjDuvoxL1pmZF7Q7p5k11D9PAEwf+d0kMXJfL4xpmDsZ09e70xMeQmmMLexd9xxEMR7hwx+4Boj7KP1kE52gqUoo7bShVWJL8VAQfLyH7eJIp1N00fzObNrFT5kDNShEms0Fx24A6NXzeN9Wgz5ji7U1mrqAJrgJitJmnt47N0ZCUOXxCq8WAF5bgn38iRP40z+6FkYDTeQil2Euws/Sd3FBxE2d7DnyLiM4OhG5d5zyaycLDs6xO/h3YQaC5wn8zgawfaNgwkEHur0H1QvImZxBO4RHoFMRSOJnqYSfEVWNHCnz6iLsp/7jq/jg+9+Pv/rotarvBcWPxAHacLfFaVEYVNqJoXAPKTAO3leeFB43s6jZpFUE4X/k+5tTiA0HIz4DnJm1VgpAc0u5AObcnrHTEZAqYGiB0wPYf971DTz78lm8/wMfElujZEPuGtiFyPsD3o7aIveU+7rPuvDGSXiPobwmeV+wwUaLcLuONAj17Q7b0WixVcKOiJPo0GNhEDgKjqiB15dg//HGb+DoS+cwVvNAMuetitSfm2TtCD8HZFx0ayEG7yWEE4Xu9dfxHp6jaPGEizjiL2dWKRDejzYJ75hNMJ/2uEEEcjs9Mbc2mrShSz6gJU/ipAMNQI04OYD99K69ePT5N1GZBZQNUJCqE3lSXA5ih3vJlINPpCX6+7mHUiLcEidAfls+Itvu/i6sGXGGl+VEKA6FOuN2q7kcwRPEPXucCBUwQXqeLkHtg6BAd08B0EfQND5x4//iyPGLKJKdGOUN5udSaJP4mOOWw10OGyH6EWgEmbBfTrD3sHA6zzZ0uNR9wiUySWT4FYzqQyQxQ1gGdZo4YqJBsxr1VufO97ioKZukhN2mWrsFdbWKafiJZdhP33QnHj6xikG5RcJGf34LxqNlVHXhHyYMqP/nTcNvg2iXqloa0KpIgFAwn7aKIJrkgYJP54O2EZK7+88keCKk6XzlygZDnvP+xjEoNOxpwxJkWQBnxrCfoWkcP4+B3Qb0rwbyAmVZIY4Uksg5vyB9Ud0AT8JFTcgzcRwOhHm752Wm6fQ5js2ZHCUarbM0MZ9wPdz3bQ6aAKNDZCbmK5MhzQYlXEoVASeHdJb34uDz5zFMtgNIXdJFIrWxiDmhuvJzY7mAAb8jDM9tcJmlrZEqIj1vN5bJWwQ0JHqGFksXgFdOYuXYCay8fhpqXMBUNWxOZt0LnL4lRC0vDIc31pPYxqNbN1lJU8Qf+V1c+/GPd1J4ySSNRAwK6pWLjrw9fOI8htE2QM879sk/V1TTutDo5uUFEbQ47JxiWm8RG+YpORJimrJ0wme+/8rL9tXvfwenn30aF197A1tshK02EmH0Gov5pIchP6+aKeAmI2ShVyaLKWFcmJvDVVfvEObNOXYuUmlUHkW+uAj72Zu+jUPHzmJoSMzEHhh0VDjkG9YHOu8fiB1KcQLOf9BsepQuo5NJhelCUwCvvmpH3z+Ip+77DubHI1xVFliwNWzdILIWMUsFFsjWhkiMkd8vTaQmZNGGvKevoE1l2j6k85oxJZrBUKhFAV2IYsEGhNgvnoP91z334/ETixiqOck1KLWJ/TLMuHOqqHNsPlL6dN5tlEuN5K8VI6+FYuwqSuCZn9rHv3Ir9LPH8BsNUHPBTKONKyXWvLd2SVepapdm+7xevH9bTQsx0EWTCY8R+IzpI2dD3xU+x3NTVugZh7oEGHLSDJ9vDGE/t/vbOPTCRayxzKdroChgOEWmuvQZRE3+IVLj8IiSfoHELqeXeCG0+IBEF81iWAL7D9jHvrQHVy8vIV4bQFclev0esixDlVspKFEDKoIYrRDHBoWtUfsVCL7wuY3wqOJ53JMZiEQnNzgKqKQmB1zDepV22S59IQGicJbLFewN//0Qjhx7AyNzDSyLHRpI+OTC+QqpbQgycufuNiH5Zh4qXGKLARigImEKamB11eLRo3j81tuxc3EJ/cGKLELFEbIih4oTpJLtWdRFichHt5K/M2IRCLYRxHnRwIo5j+VCWMCm6x8Zw5wAfa7sdFigRWMNd5Ra8YPHzuC+h36CJbsVVQ1E/QS6HKIYj2FMz0mBoU5CoFNhWlntfXAbUkMmHibOm42HwGNP4PCNN2HhwjLsYICKO91LUTQ1tE6RjzNkJZCaGEZTt2iCwpWhZrrsGQsnkAn7QWO8HFHcpuwe2YbByEmzkctaK0Ne4kwGe+s992PQ9FBFXDhQDwdk8pGmKcqanKEv8Yl/cNiEpjMFg7teXfBDCeQ5cOCQffTmm3HV4gVsLXOoyJnDoGARKRKmKU4TxFxk0ziCWappEaoil9KjCKPjFy4pv25idGsnszUTbrChidy7/xR+frZEpXsSMhn96FBNZJCNRkDik3I6GqqUlA9peAW0CmRvCxYdhmPOz+8+8og9fP1N2DFYRVyOYJvKFY5Yh2ZPR80cxOW55FZkkyT41I6HiNWkyNTSfh2iyCn6W4uiA9CkWsd/pCkk//E7yHLBSgb75HMvYWR7aKIEDbkLiqRhK0GFKKYggiv0D201wNUqA84YCzRndkONyICHD9vDt3wZ24Yj9PMMRgAa8YL7HptP6LSYgrOw5AB9WBg1b5KuM2Q7LZz8fSKIt/YUYlaeZw1HNxgMfMQjyjr1Robnjr0AixSNJjrndCmAGlXToB9rEQr9tbQLtGk3nZqwHyKbsq4QxxqKiDKvgQcP2cdu2oNtKysSMZiZROJZuFxOIkIqWT8ZtOAcL7+odhFhMZs8ugRycv/JuafJiGPYNrQ6WINJtgpSdIQDaR8D1ZRiz+QYqE7OWblAHzirYIcx64rVyGGShx6xB265BVefv4AtjUVhS1/Ickm3btxuhGjg7Dewbb/Y4+xzWp9HLX3z7Hlf/PU5g3ChXDBrhQ3KunRlT7kW7IN76+oQFIo4e+YsRQU8eNA+sftW/NqFJah6hBo1YpoCW4boFAnUSHfRXHQj7Qq/lNFJD6Q0yvm3yanTGLO8NhD1LwsmJax6RxPESU8mxWFqhc89JJjwRo6UjesGV1MYWQ4cPGQP3vxl/OriItKVZST9CBH9A6GtZFjOKzhn6TTN3dnTNBsgx3fjeos8tfIci6ujNJyHZMEapshLsV9rFZRWsFL+D26b9pDKF5xkuSDGGbfDykboVwqKQOXBA/bIzbdi5/nzMNmAEAI2G4jJKZ04jyH1C5cRUybULvHqPv4HUuwXcRQCqQ3PTjOEk9MWpaTx5DOaEvNRgbxag7YZSikiE4Ar2GqiSsJYB1aIYIgpjaKrrXH6R0fsE//zNWwbjqFMgmy+j5z5fZFKvbPSbGtSqCl0grXIVbLY3uKY7ndIb29idJOzoJk0k4v9HhZiWoSG+f3f+hCWxhUK1W/DlsRiofY9aGXoo5UQREliZ1DWXGSChXmN5197Ddf+xV+iX1mYhuGzckA9JHJWo9ZALrDa0aUSQj2+UM2lxeRf1pgzCRY+8hEgL6FWrZXqWHCNLRXp+SbXxeBUjIQUNSqDcwMPPwuceu4pfOqv/1ChGE6y6HCz7o63PAfTVNkb/3lfHX+vhmRtTA16MKyMdMvy3UFBtArcWMJ3qbZnAPb/+CL+fc+d+PM/+G0UCRO60GrAEOtZrymix7cmSUCfgQteNu/JCL5Qa/oMIO3QkWFIqhySIO60NiIIatGPjl7Edbtvx9mBgu1tlUSPOKOUvNW4DgRmudopQaB6Ekn/PYL0HtxzQu/pIKEkuUnSaX3wPnLCtwoiMQI7igjIFPC9w0v2C3v2YnGQClDL8yAyplkTaBvietAs0T55gISRtnLTBqn3SByyJ57UNqBUQsesL6hNhivQlGxYA7Dv8Iq94bZvsRcDBXqYi1IkxCIdEj/4i6nyX2uKrmw5YR3e+xE0k52HRpG88dmiA1iODRKOUwQRYQ3A959etZ/7yt04MzQokqvQS2MM1y4gsiNxAW0JUfzEJJlybiNkhn7xUgLQvhjt+aL3Ui50YwytbivpCSbvgWhCZ8dRYQjggaMX7Wd33YFTwx6qeE7K3uNxjqvSxNNmFOBsRuvzGBndFHuCKRheHV04uTZbcgnjcr4l/P1KjzI70glShQ92THOJPbVHjXDtSfb+p87hszfdjYvlAiwbWmtmtBUirVDWXIiPRZpI1vWDStRs2xy5YNfCxuKjpyHFMlVVIzKxENH84eAGrAxhS2IbAyHKgjiDyEKKJPfq1FHWb5BzmifvJniqMJyH1rKtPeAqHVof6dRMJAkXb87oMALs/qeX8Plde7FcLWBU91CzEcL3SAWOMhSNxQ/4EkHI+RysdkvIigxzSSKpvol68qxCgB1woYI9emwFx174OU6eOYc3zl3E6toIlY2FBIqEdux6MsfMC2nHbPoyNhbQ52xzL89jm+Ojf/w7+Nu/+TP21PiafG1RqRJVFDOE2v1HFvH53d/Em6sJqti0DSyUW6NI5WoY5crUbgS0QvJmova8assC8zHzEw0V9UTr+ALOMIK984GTuP+Rp/DSGxewvLoGHaXUO1RkwGKNyKTIC+pNuKerrXIEGmG2uWV2dNuWZnta+/UQH/7AOZqJY3MFZid9sVdqxAOPn8F/fplRI4ZNdwh7LLkEm949zR763r1V+MlO028yfaFInGuikIhV+PP4i2N73W334pnjZ1H2tiGrmR9cA02zoW1wt8vIEUXJwqSJQiKSJ4E3G49nNadTV44sXxVzmidtbqTrGTrHgP3BkQv43Bfvxvk8QR5vRdUoqIgYgtGFbJfjNS5RObmd273WtoNwKDlSAw1QauC2+1+3t9/7fzi3WgDzO1CWxCfkQy2KMncFnTiVhKhiXCf4bxceSpz+QjDNTYyuVoTfla5RlmTifBsTd4yqe/AnQ1x32z4sN1sxaCLYPvPwSEjcWl558BOgplA3KxaqLy36+WrEJMIYg3EFlDGw555jdve9h7BYJ6jVHOpxBR3123bGiK9YaAq7RkOOhZRB6CieKqo6LZT/hp6G0Dw7e/QdwlZ8ngvrlvPnkX7DpLIKQ9unIE4uw+7Z+0O8vGgxsgnMlq3yXgh08PMBNbrgZch/KL6AF7eItQ1/rKeGOiAiDDKg7gFf/OYrdtedB5AlW1Fwwqxvbt2OalwIsya7JWG9hqWpWEab0F08Ca5ODG3fjgN4IbS4ZhDfcuSPMvdOohRqDnTgLHIrMvAiDIcu79z3GI4eP4UhX5eK51CyilZXQtWLiov9exWV2bDGoUW1nVmEnotuExfDpkbZA3bf9VN7674jGJjt3pFyYwyqvHC1AWHkG5cnsJE2domNa6CZbuxatzXFoUVvTrPHQFZ5gYa3khgZG41aSoVwdZOnX4K978EnUVBdtfTVCgplJY1FHLDUJMkXd5xUoJHuYErUdXR4QQk/0aCU2kgqi16zwC33vWJvvvdRLBcGes6gyEaIeynKvAF6iU/pSTt6MCCvZ7ma6EaArQvpNeeyCZ/hFMS9Y+J8XnjT1DfjZRZ48MfHcH7M9zslELoJ+O4e2lNlM2lbmLy74r4cCJpJIK1RkdrTPRSIxCF/Zd/z+NI9h3Ch7MH0+4IztHSSeQwvLUTBF4WM1p37tzlnGuSDus+wY5uNLEJdhrcBp0Vozq3AHnzyGQxZS2SkJU6XirtFU7O6ZhCJ49GoREJeM9iWgBxkOBj9elIz5ud6Mq9lwO66+zl8/buP4nweIZ3fgiwbCcea9vuO8Yo0GrLqhJrdeXXaHByY83/sEMpdzXAv+V6mquZHqKh5mCzGHe5lTr65jJPnL6KJF9Aw1nv1YQN8WTdSN2HgYx+GvM8h2iPUqtB20p0vLzw7ZE93SwR7x/dexC1378fIbIdKDQr2kCuFRLSjQVNViNNUjq0v6uLsGT8xGaGyHTJgr8ybtJOp2rDHTGGYk6fexDAvUNFXMKbrGDXLigYwqaumucUHRpw9GR74TICUdHQya8ka4L/2vWxv3PtDVOkOx4dULEblSNM5Z1xZAcSxex3Kt1Svt/gWZrf0oa/Ftm8chdC6SYfhnEYgVvzvk5cBzdnFRVg2ylNkkYHWEWyVoW7YO5EIhd40xGb0oL6Dhi/c+c6cWqC584GjGvZr+57H7r37MdTbUdTuHfmkP48iH8vrmnVZQCUJ4jhGyQo9Cw+dTvc2axXnNqm8To+JSUwZyEY445LrFAiDBJm5SUOtWRtkiGwPkeoJhd+AbQKl5CLytiHjOavmwmoza2iErhD56hjW8v964LLNPfuOYdfXv4sqvUZeuI91hFprFAQajOW8XUo0yx63XBr+4rTn/i8KoQvY7/K6HsCDq/A2dRiSjUog4vypbRsfpT4kn/e8XEerDHsoTJ3BIBNoWhVjJIkr7nC7WYyuG3bScA9LGCkiuSHtRF7pvnTnYXv7vofRpAtoWC6oB+hFfeSk4OMEJTNMtjDw6VWJGBHSXg9lMXJolprmOVKHXFgDY0GaGao/8nmdEmfrYrosfIgqGxxZlghvXtKHMWtNuD4a9JzKMaeWxBFKU45poIUg5cikEdBEieD3NFYo8typeFnKGzx1Pcb1dxzFAw88hKws0U8zlHaIuThGMV7Gtl4q92hhs+9Jl1GvoddS8/5dofBinaixwzzy4p33++uG0CvxGeI3Js2B8/Uq5rDmGv6ffmXRnh71kOv+huQINy5nI1piUNSVtBqxZllmObbv7KEYA0urA2zpzwnOIFEU9xJUWS1O0Ph+rI3Il1/0eKv/e0zajPEryQi/d+016v8B/nvyaRQRbPkAAAAASUVORK5CYII=" alt="EMC" class="brand-logo"><span class="brand-text"><span class="brand-title">Sales Tracker</span><span class="brand-date" id="hdrDate"></span></span></div>
@@ -44,6 +63,7 @@
       <p class="hint">Your entries sync automatically to the shared Google Sheet. There is nothing to set up.</p>
       <p id="syncStatus" class="hint"></p>
       <p class="hint">Tip: use your browser's menu and choose Add to Home Screen to open this like an app.</p>
+      <button type="button" class="btn ghost full hidden" id="signOutBtn" style="margin-bottom:10px;">Sign out</button>
       <div class="form-actions">
         <button type="button" class="btn ghost" id="settingsClose">Close</button>
         <button type="button" class="btn ghost" id="adminUnlockBtn">Admin tools</button>
@@ -1023,6 +1043,68 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .wk-off-chip{font-size:8px;font-weight:700;letter-spacing:.2px;color:var(--muted);background:var(--off-soft);border-radius:5px;padding:1px 4px;}
 .wk-day.today{border:1.5px solid var(--brand);}
 #calExpandedBody{margin-top:12px;padding-top:8px;border-top:1px solid var(--line);}
+
+.mgr-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:6px;}
+.mgr-person{padding:14px 14px 4px;margin-bottom:4px;}
+.mgr-who{display:flex;align-items:center;gap:12px;}
+.mgr-av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none;}
+.mgr-who-t{min-width:0;}
+.mgr-who-t b{display:block;font-size:16px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mgr-who-t span{font-size:12.5px;color:var(--muted);}
+.mgr-ro{margin-left:auto;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);flex:none;}
+.mgr-person .dash-month-bar.in-person{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 6px;margin:12px 0 0;}
+.mgr-person .dash-month-bar.in-person .cal-nav-btn{width:38px;height:38px;}
+.mgr-person .dash-month-hint{display:none;}
+.mgr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mgr-k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;}
+.mgr-k-t{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;}
+.mgr-k-n{font-size:24px;font-weight:800;line-height:1;color:var(--ink);margin-bottom:4px;}
+.mgr-of{font-size:14px;font-weight:600;color:var(--muted);}
+.mgr-k-s{font-size:11.5px;color:var(--muted);margin-bottom:8px;min-height:28px;line-height:1.25;}
+.mgr-mini{height:6px;border-radius:3px;background:var(--line);margin-bottom:8px;overflow:hidden;}
+.mgr-mini i{display:block;height:100%;border-radius:3px;}
+.mgr-chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;}
+.mgr-chip.ok{background:var(--brand-soft);color:var(--brand-ink);}
+.mgr-chip.bad{background:var(--red-soft);color:var(--red);}
+.mgr-chip.neutral{background:var(--off-soft);color:var(--muted);}
+.mgr-today{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.mgr-today b{display:block;font-size:15px;font-weight:700;color:var(--ink);}
+.mgr-today span{font-size:12.5px;color:var(--muted);}
+.mgr-today-n{font-size:28px;font-weight:800;color:var(--brand-ink);flex:none;}
+.mgr-today-n small{font-size:14px;font-weight:600;color:var(--muted);}
+.mgr-attn-list{padding:6px 14px;}
+.mgr-attn{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);}
+.mgr-attn:first-child{border-top:0;}
+.mgr-attn u{width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:6px;flex:none;text-decoration:none;}
+.mgr-attn > span{flex:1;min-width:0;}
+.mgr-attn b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);}
+.mgr-attn small{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.4;}
+.mgr-attn.tap{cursor:pointer;}
+.mgr-attn > i,.mgr-attn > svg{width:18px;height:18px;color:var(--off);flex:none;align-self:center;}
+.mgr-attn.none > i,.mgr-attn.none > svg{color:var(--brand-ink);align-self:flex-start;margin-top:1px;}
+
+.login-screen{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;flex-direction:column;overflow-y:auto;}
+.login-screen.hidden{display:none;}
+.login-top{background:var(--emc-navy);color:#fff;text-align:center;padding:48px 20px 70px;}
+.login-logo{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:8px;margin-bottom:14px;}
+.login-top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px;}
+.login-top p{margin:4px 0 0;font-size:13px;color:#a9c2d9;font-weight:600;}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:-40px 18px 0;padding:18px;max-width:420px;align-self:center;width:calc(100% - 36px);animation:loginUp .45s ease both;}
+@keyframes loginUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.login-card.shake{animation:loginShake .4s ease;}
+@keyframes loginShake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.login-field{display:block;margin-bottom:14px;}
+.login-field span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.login-field input{width:100%;box-sizing:border-box;font-size:17px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;}
+.login-field input#lgPin:not(:placeholder-shown){letter-spacing:6px;}
+.login-field input#lgCode{text-transform:uppercase;}
+.login-field input#lgCode::placeholder{text-transform:none;}
+.login-field input:focus{outline:2px solid var(--brand);outline-offset:1px;}
+.login-err{min-height:18px;font-size:13px;font-weight:600;color:var(--red);text-align:center;margin:-4px 0 10px;}
+.login-btn{width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;padding:14px;cursor:pointer;}
+.login-btn:disabled{opacity:.6;}
+.login-foot{text-align:center;font-size:12.5px;color:var(--muted);margin:16px 18px 24px;}
+@media (prefers-reduced-motion:reduce){.login-card,.login-card.shake{animation:none;}}
 .att-card{padding:16px;margin-bottom:14px;}
 .att-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px;}
 .att-top .att-k{font-size:12.5px;color:var(--muted);margin-bottom:2px;font-weight:500;}
@@ -1137,6 +1219,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     update();
   })();
 
+  // Latest dashboard numbers, kept so the manager overview can show them without re-computing.
+  const mgrStats = { att:null, credit:null, newCust:0, missed:null };
+  const ATTENDANCE_GOAL_PCT = 80; // hit rate at or above this reads as "On track" in the manager overview
+  function refreshMgrOverview(){ if(typeof managerMode !== 'undefined' && managerMode && document.getElementById('mgrOverview')) renderManagerOverview(); }
+
   function emptyHtml(icon,title,sub){ return `<div class="empty-state"><i data-lucide="${icon}"></i><b>${title}</b>${sub?`<span>${sub}</span>`:''}</div>`; }
   function setEmpty(el,icon,title,sub){ el.innerHTML = emptyHtml(icon,title,sub); if(window.lucide) lucide.createIcons(); }
   function greetingWord(){
@@ -1247,7 +1334,34 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   // with zero setup on their end. Update this line whenever you redeploy Apps Script with
   // a brand-new deployment (not needed for "New version" updates, which keep the same URL).
   const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzaVJRQg95c8WwqgqUnUiKYWZf5hCh2dBuf7pyHo6RqPlEVDCO23ubWlvT4jPgAlZ2rdg/exec';
-  function getEndpoint(){ return localStorage.getItem('fst:endpoint') || DEFAULT_SYNC_URL; }
+
+  // ---- Sign-in ----------------------------------------------------------------------------
+  // When true, the app asks for a staff code + PIN that the Google script checks. Set to false only
+  // for local testing; the old ?sp= and ?manager= links then work as before.
+  const AUTH_REQUIRED = true;
+  const SESSION_KEY = 'fst:session';
+  function getSession(){
+    try{
+      const x = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if(!x || !x.token || !x.code) return null;
+      if(x.exp && Date.now() > x.exp) return null;
+      return x;
+    }catch(e){ return null; }
+  }
+  function getToken(){ const x = getSession(); return x ? x.token : ''; }
+  function tokenQS(){ return AUTH_REQUIRED ? '&token=' + encodeURIComponent(getToken()) : ''; }
+  function signOut(msg){
+    try{ localStorage.removeItem(SESSION_KEY); if(msg) sessionStorage.setItem('fst:loginMsg', msg); }catch(e){}
+    location.reload();
+  }
+  // The script answers {ok:false,error:'auth'} when the sign-in is missing or no longer valid.
+  function authFailed(data){
+    if(AUTH_REQUIRED && data && !Array.isArray(data) && typeof data === 'object' && data.error === 'auth'){
+      signOut('Your session ended. Please sign in again.');
+      return true;
+    }
+    return false;
+  }  function getEndpoint(){ return localStorage.getItem('fst:endpoint') || DEFAULT_SYNC_URL; }
   function setEndpoint(v){ localStorage.setItem('fst:endpoint', v); }
   // Send sync requests ONE AT A TIME with a real enforced gap between them — firing several
   // simultaneously (e.g. checkin + order + trail together) can overwhelm Google's single-threaded
@@ -1267,7 +1381,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
         method:'POST',
         mode:'no-cors',
         headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify(Object.assign({sp:sp()}, payload))
+        body: JSON.stringify(Object.assign({sp:sp(), token:getToken()}, payload))
       }).then(()=>{
         showSyncBadge(true);
       }).catch(()=>{
@@ -1321,7 +1435,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const ep = getEndpoint();
     if(ep){
       try{
-        await fetch(ep, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({type:'admin_reset', sp:s}) });
+        await fetch(ep, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({type:'admin_reset', sp:s, token:getToken()}) });
       }catch(err){ /* even if this fails to confirm, the local clear above still happened */ }
     }
 
@@ -1343,7 +1457,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const status = document.getElementById('syncStatus');
     status.textContent = 'Testing…';
     try{
-      const res = await fetch(url + (url.includes('?')?'&':'?') + 'sheet=Checkins');
+      const res = await fetch(url + (url.includes('?')?'&':'?') + 'sheet=Checkins' + tokenQS());
       if(!res.ok){ status.textContent = `✗ Connection failed (HTTP ${res.status}). Check the URL is correct and the deployment's "Who has access" is set to "Anyone".`; return; }
       const text = await res.text();
       try{
@@ -1361,8 +1475,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const wrap = document.getElementById('teamActivity');
     wrap.innerHTML = '<p class="empty">Loading…</p>';
     try{
-      const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'sheet=Checkins&_t=' + Date.now(), {cache:'no-store'});
+      const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'sheet=Checkins&_t=' + Date.now() + tokenQS(), {cache:'no-store'});
       const rows = await res.json();
+      if(authFailed(rows)) return;
       const today = rows.filter(r => String(r.Timestamp).slice(0,10) === todayKey());
       const bySp = {};
       today.forEach(r=>{ const s=r.Salesperson; bySp[s] = bySp[s] || {visits:0, other:0}; if(r.Channel==='Visit') bySp[s].visits++; else bySp[s].other++; });
@@ -1444,7 +1559,16 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   // Personal link support: a URL like yourapp/?sp=C020 locks the app to that
   // salesperson — no dropdown shown, so nobody can log entries under a different name.
   const urlParams = new URLSearchParams(window.location.search);
-  const lockedSp = urlParams.get('sp');
+  const session = AUTH_REQUIRED ? getSession() : null;
+  if(session){
+    // Names and teams come from the sign-in reply, so they never have to be hard-coded here.
+    SALESPERSON_NAMES[session.code] = session.name || session.code;
+    (session.team || []).forEach(t=>{ SALESPERSON_NAMES[t.code] = t.name || t.code; if(!SALESPERSONS.includes(t.code)) SALESPERSONS.push(t.code); });
+    if(!SALESPERSONS.includes(session.code) && session.role==='salesperson'){ SALESPERSONS.push(session.code); }
+    spSelect.innerHTML = '';
+    SALESPERSONS.forEach(x=>{ const o=document.createElement('option'); o.value=x; o.textContent=x; spSelect.appendChild(o); });
+  }
+  const lockedSp = AUTH_REQUIRED ? ((session && session.role==='salesperson') ? session.code : null) : urlParams.get('sp');
   if(lockedSp && SALESPERSONS.includes(lockedSp)){
     spSelect.value = lockedSp;
     spSelect.classList.add('hidden');
@@ -1453,13 +1577,16 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     label.classList.remove('hidden');
   }
 
-  // Manager Dashboard support: a URL like yourapp/?manager=C011 opens a read-only,
-  // standalone view locked to that manager's salesperson(s). The actual page gets
-  // built later by renderManagerDashboardPage(), once shared Sheet data has loaded.
+  // Manager Dashboard: a manager who signs in gets a read-only view of the salesperson(s) they manage.
+  // The actual page gets built later by renderManagerDashboardPage(), once shared Sheet data has loaded.
   let managerMode = false;
   let managedSp = null;
-  const managerCode = urlParams.get('manager');
-  if(managerCode && MANAGER_MAP[managerCode]){
+  let managerCode = AUTH_REQUIRED ? ((session && session.role==='manager') ? session.code : null) : urlParams.get('manager');
+  if(AUTH_REQUIRED && managerCode){
+    MANAGER_MAP[managerCode] = (session.team || []).map(t=>t.code);
+    MANAGER_NAMES[managerCode] = session.name || managerCode;
+  }
+  if(managerCode && MANAGER_MAP[managerCode] && MANAGER_MAP[managerCode].length){
     managerMode = true;
     managedSp = MANAGER_MAP[managerCode][0]; // first salesperson for now; extend later for multiple
     spSelect.value = managedSp;
@@ -2171,6 +2298,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   let pendingLocalLeave = {}; // dateKey -> {type, note} | null (null = explicitly removed), optimistic until sheet refresh confirms it
 
   async function renderManagerDashboardPage(){
+    if(document.getElementById('mgrOverview')) return; // already built
     updateHeaderIdentity();
     // Hide the ability to log new entries — a manager only views, never submits.
     // Trail stays accessible (still useful for tracing daily movement), just its own
@@ -2183,10 +2311,14 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     // Show a small identifying banner at the top, above the normal app header.
     const managerName = MANAGER_NAMES[managerCode] || managerCode;
     const spName = SALESPERSON_NAMES[managedSp] || managedSp;
-    const banner = document.createElement('div');
-    banner.className = 'manager-mode-banner';
-    banner.innerHTML = `<i data-lucide="eye"></i><span>Manager view — ${managerName} monitoring ${spName} (${managedSp}). Read-only.</span>`;
-    document.getElementById('app').prepend(banner);
+    const tabDash = document.getElementById('tab-dashboard');
+    const monthBar = tabDash.querySelector('.dash-month-bar');
+    const person = document.createElement('div');
+    person.className = 'mgr-card mgr-person';
+    person.innerHTML = `<div class="mgr-who"><div class="mgr-av">${initialsOf(spName)}</div><div class="mgr-who-t"><b>${tc(spName)}</b><span>${managedSp}</span></div><div class="mgr-ro">Read-only</div></div>`;
+    if(monthBar){ monthBar.classList.add('in-person'); person.appendChild(monthBar); }
+    const overview = document.createElement('div'); overview.id = 'mgrOverview';
+    tabDash.prepend(overview); tabDash.prepend(person);
 
     // Fix salesperson-first-person wording ("Your...", "switch salesperson at the
     // top") that doesn't make sense when a manager is viewing someone else's data.
@@ -2214,14 +2346,119 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const attendanceCard = document.getElementById('attendanceStatGrid').closest('.cal-card');
     makeManagerCollapsible(attendanceCard, 'Attendance', 'mgrSummaryAttendance');
     const attTitle = document.getElementById('attendanceTitle'); if(attTitle) attTitle.style.display='none';
+    const detailsH = document.createElement('p'); detailsH.className = 'section-title'; detailsH.textContent = 'Details';
+    const firstWrap = document.getElementById('attendanceStatGrid').closest('.mgr-collapse-wrap');
+    if(firstWrap) firstWrap.parentNode.insertBefore(detailsH, firstWrap);
     makeManagerCollapsible(document.getElementById('creditUtilSection'), 'Credit utilization', 'mgrSummaryCredit');
     makeManagerCollapsible(document.getElementById('newCustSection'), 'New customers', 'mgrSummaryNewCust');
     makeManagerCollapsible(document.getElementById('missedCustSection'), 'Missed customers', 'mgrSummaryMissed');
     makeManagerCollapsible(document.getElementById('teamActivitySection'), 'Team activity', 'mgrSummaryTeam');
     updateManagerMonthSummaries();
     updateManagerTeamSummary();
+    renderManagerOverview();
 
     lucide.createIcons();
+  }
+
+  function mgrTodayInfo(){
+    const rows = mySheetCheckins();
+    const list = rows
+      ? rows.filter(r=>String(r.Timestamp||'').slice(0,10)===todayKey()).map(r=>({ts:r.Timestamp,customer:r.Customer,channel:r.Channel}))
+      : load('log',[]).filter(e=>e.ts.slice(0,10)===todayKey()).map(e=>({ts:e.ts,customer:e.customer,channel:e.channel}));
+    list.sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+    return { visits: list.filter(x=>x.channel==='Visit').length, total:list.length, last:list[0]||null };
+  }
+
+  function mgrFlaggedVisits(){
+    const rows = mySheetCheckins() || [];
+    return rows.filter(r=> String(r.Timestamp||'').slice(0,7)===dashboardMonthKey() && String(r.FollowUpNotes||'').includes('SUSPICIOUS'))
+      .sort((a,b)=>String(b.Timestamp).localeCompare(String(a.Timestamp)));
+  }
+
+  function mgrPaceStatus(count, target){
+    if(count >= target) return 'done';
+    const now = new Date(), v = dashboardViewDate;
+    const viewIdx = v.getFullYear()*12+v.getMonth(), nowIdx = now.getFullYear()*12+now.getMonth();
+    let frac = 1;
+    if(viewIdx > nowIdx) frac = 0;
+    else if(viewIdx === nowIdx) frac = now.getDate() / new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+    return count >= Math.ceil(target*frac) ? 'ok' : 'bad';
+  }
+
+  function openMgrDetail(which){
+    const el = which==='attendance' ? document.getElementById('attendanceStatGrid') : document.getElementById(which);
+    const wrap = el && (el.closest('.mgr-collapse-wrap'));
+    if(!wrap) return;
+    const toggle = wrap.querySelector('.mgr-collapse-toggle');
+    if(toggle && !toggle.classList.contains('expanded')) toggle.click();
+    wrap.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function renderManagerOverview(){
+    const box = document.getElementById('mgrOverview'); if(!box) return;
+    const st = mgrStats;
+    const chip = (kind,text)=>`<span class="mgr-chip ${kind}">${text}</span>`;
+    const card = (title,num,sub,pct,kind,chipText,barKind)=>`
+      <div class="mgr-k"><div class="mgr-k-t">${title}</div><div class="mgr-k-n">${num}</div>
+      <div class="mgr-k-s">${sub}</div>
+      <div class="mgr-mini"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${barKind==='bad'?'var(--red)':'var(--brand-ink)'}"></i></div>${chip(kind,chipText)}</div>`;
+
+    // Attendance
+    const a = st.att;
+    let attCard;
+    if(a && a.working>0){
+      const pct = Math.round(a.met/a.working*100), ok = pct >= ATTENDANCE_GOAL_PCT;
+      attCard = card('Attendance', pct+'%', `${a.met} of ${a.working} days at target`, pct, ok?'ok':'bad', ok?'On track':'Behind', ok?'ok':'bad');
+    } else attCard = card('Attendance','—','No working days yet',0,'neutral','No data yet','ok');
+
+    // New customers
+    const nc = st.newCust||0, ncs = mgrPaceStatus(nc,5);
+    const ncCard = card('New customers', `${nc}<span class="mgr-of"> / 5</span>`, 'Monthly target is 5', nc/5*100, ncs==='bad'?'bad':'ok', ncs==='done'?'Target reached':ncs==='ok'?'On track':'Behind', ncs==='bad'?'bad':'ok');
+
+    // Credit
+    const c = st.credit; let coreCard, nonCard;
+    const money = n => 'RM'+Math.round(n).toLocaleString('en-US');
+    const creditCard = (title,pct,bal,cl,target)=>{
+      if(!c || !cl) return card(title,'—','No credit limit on file',0,'neutral','No data','ok');
+      const met = pct >= target, togo = Math.max(0, target/100*cl - bal);
+      return card(title, pct.toFixed(1)+'%', met?`Target ${target}%`:`Target ${target}% · ${money(togo)} to go`, pct/target*100, met?'ok':'bad', met?'Target reached':'Below target', met?'ok':'bad');
+    };
+    coreCard = creditCard('Core credit use', c?c.corePct:0, c?c.coreBal:0, c?c.coreCl:0, 30);
+    nonCard  = creditCard('Non-core credit use', c?c.noncorePct:0, c?c.noncoreBal:0, c?c.noncoreCl:0, 10);
+
+    // Today
+    const t = mgrTodayInfo();
+    const lastTxt = t.last ? `Last activity ${new Date(t.last.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false})} · ${tc(t.last.customer)}` : 'No activity yet today';
+    const todayHtml = `<div class="mgr-card mgr-today"><div><b>${t.visits} visit${t.visits===1?'':'s'} so far</b><span>${lastTxt}</span></div><div class="mgr-today-n">${t.visits}<small> / ${VISIT_TARGET}</small></div></div>`;
+
+    // Needs attention
+    const items = [];
+    const flagged = mgrFlaggedVisits();
+    if(flagged.length){
+      const lines = flagged.slice(0,3).map(r=>{
+        const m = /\((\d+)m away\)/.exec(String(r.FollowUpNotes||''));
+        const d = new Date(r.Timestamp).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+        return `${tc(r.Customer)}${m?` · ${m[1]}m away`:''} · ${d}`;
+      });
+      items.push({title:`${flagged.length} visit${flagged.length===1?'':'s'} flagged for location`, sub: lines.join('<br>') + (flagged.length>3?`<br>+${flagged.length-3} more`:''), go:null});
+    }
+    if(st.missed && st.missed.core>0) items.push({title:`${st.missed.core} core customer${st.missed.core===1?'':'s'} not visited`, sub:'No visit or order this month', go:'missedCustSection'});
+    if(a && a.zeroDays.length){
+      const mon = dashboardViewDate.toLocaleDateString('en-GB',{month:'short'});
+      const shown = a.zeroDays.slice(-6).join(', ');
+      items.push({title:`No visit on ${a.zeroDays.length} working day${a.zeroDays.length===1?'':'s'}`, sub:`${a.zeroDays.length>6?'Latest: ':''}${shown} ${mon}`, go:'attendance'});
+    }
+    const attnHtml = items.length
+      ? items.map(i=>`<div class="mgr-attn${i.go?' tap':''}" ${i.go?`data-go="${i.go}"`:''}><u></u><span><b>${i.title}</b><small>${i.sub}</small></span>${i.go?'<i data-lucide="chevron-right"></i>':''}</div>`).join('')
+      : `<div class="mgr-attn none"><i data-lucide="check-circle-2"></i><span><b>Nothing needs attention</b><small>No flags, no missed core customers.</small></span></div>`;
+
+    box.innerHTML = `
+      <p class="section-title" style="margin-top:20px;">This month at a glance</p>
+      <div class="mgr-grid">${attCard}${ncCard}${coreCard}${nonCard}</div>
+      <p class="section-title">Today</p>${todayHtml}
+      <p class="section-title">Needs attention</p><div class="mgr-card mgr-attn-list">${attnHtml}</div>`;
+    box.querySelectorAll('.mgr-attn.tap').forEach(el=> el.addEventListener('click', ()=> openMgrDetail(el.dataset.go)));
+    if(window.lucide) lucide.createIcons();
   }
 
   function makeManagerCollapsible(sectionEl, title, summaryId){
@@ -2303,7 +2540,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const leaveMap = calLeaveMap();
     const daysInMonth = new Date(y, m+1, 0).getDate();
     const todayK = todayKey();
-    let met=0, partial=0, zero=0, leave=0;
+    let met=0, partial=0, zero=0, leave=0; const zeroDays=[];
     for(let d=1; d<=daysInMonth; d++){
       const k = dateKey(y,m,d);
       if(k > todayK) continue;
@@ -2313,15 +2550,16 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       if(k === todayK && c < VISIT_TARGET) continue; // today isn't counted as missed until it has ended
       if(c >= VISIT_TARGET) met++;
       else if(c >= 1) partial++;
-      else zero++;
+      else { zero++; zeroDays.push(d); }
     }
     const working = met+partial+zero;
     const hitRate = working>0 ? Math.round((met/working)*1000)/10 : 0;
     const monthLabel = document.getElementById('dashboardMonthLabel');
     if(monthLabel) monthLabel.textContent = dashboardViewDate.toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+    mgrStats.att = {met,partial,zero,leave,working,zeroDays};
     const total = met+partial+zero+leave;
     const pct = n => total>0 ? (n/total*100).toFixed(1) : 0;
-    const rate = working>0 ? Math.round(hitRate) : 0;
+    const rate = working>0 ? Math.round(met/working*100) : 0;
     grid.innerHTML = `
       <div class="att-top">
         <div><div class="att-k">Days at target</div><div class="att-v">${working>0 ? `${met} of ${working} working days` : 'No working days yet'}</div></div>
@@ -2338,6 +2576,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       </div>
       <div class="att-note">Target is ${VISIT_TARGET} visits a day. Leave days don't count against you.</div>
     `;
+    refreshMgrOverview();
   }
 
   function renderWeekStrip(){
@@ -2613,9 +2852,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   async function fetchSheet(name){
     const ep = getEndpoint(); if(!ep) return null;
     try{
-      const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'sheet=' + name + '&_t=' + Date.now(), {cache:'no-store'});
+      const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'sheet=' + name + '&_t=' + Date.now() + tokenQS(), {cache:'no-store'});
       if(!res.ok) return null;
       const rows = await res.json();
+      if(authFailed(rows)) return null;
       if(!Array.isArray(rows)) return null;
       return rows;
     }catch(err){ return null; }
@@ -2747,9 +2987,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   async function fetchZeroBaselineFlag(s){
     const ep = getEndpoint(); if(!ep) return localStorage.getItem(storeKey('zeroBaseline')) === 'true'; // offline fallback
     try{
-      const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'sheet=Config&_t=' + Date.now(), {cache:'no-store'});
+      const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'sheet=Config&_t=' + Date.now() + tokenQS(), {cache:'no-store'});
       if(!res.ok) return false;
       const rows = await res.json();
+      if(authFailed(rows)) return false;
       if(!Array.isArray(rows)) return false;
       const match = rows.find(r => r.Key === 'zeroBaseline_' + s);
       return match ? String(match.Value).toLowerCase() === 'true' : false;
@@ -2788,10 +3029,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const noncoreBal = baseNoncore.bal + noncoreSales;
     const corePct = baseCore.cl ? (coreBal/baseCore.cl*100) : 0;
     const noncorePct = baseNoncore.cl ? (noncoreBal/baseNoncore.cl*100) : 0;
+    mgrStats.credit = {corePct, coreBal, coreCl:baseCore.cl, noncorePct, noncoreBal, noncoreCl:baseNoncore.cl};
     drawChart('coreChart', s, corePct, coreBal, baseCore.cl, 30);
     drawChart('noncoreChart', s, noncorePct, noncoreBal, baseNoncore.cl, 10);
     document.getElementById('coreBreakdown').classList.add('hidden');
     document.getElementById('noncoreBreakdown').classList.add('hidden');
+    refreshMgrOverview();
   }
 
   function renderNewCustomers(){
@@ -2810,6 +3053,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     });
     const list = Object.values(byCustomer).sort((a,b)=> a.ts.localeCompare(b.ts));
 
+    mgrStats.newCust = list.length;
+    refreshMgrOverview();
     document.getElementById('dashNewCustLabel').textContent = `${list.length}/5`;
     document.querySelectorAll('#dashNewCustSegs i').forEach((el,i)=> el.classList.toggle('on', i < list.length));
 
@@ -2901,6 +3146,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
       const bCore = CUSTOMER_INFO[b] && CUSTOMER_INFO[b].core ? 1 : 0;
       return bCore - aCore;
     });
+    mgrStats.missed = {total:missed.length, core:coreMissedCount};
+    refreshMgrOverview();
     document.getElementById('missedCountLabel').textContent = `${missed.length} of ${allCustomers.length}${coreMissedCount ? ` · ${coreMissedCount} core` : ''}`;
     const wrap = document.getElementById('missedCustomers');
     if(missed.length===0){
@@ -2937,7 +3184,71 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     renderLog(); renderTrail(); renderCharts(); renderNewCustomers(); renderMissedCustomers(); renderCalendar(); renderAttendanceStats(); renderAttendanceAlert();
   }
   (function(){ try{ const d=document.getElementById('hdrDate'); const set=()=>{ d.textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }; set(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) set(); }); }catch(e){} })();
-if(managerMode){
+  function showLoginScreen(){
+    const scr = document.getElementById('loginScreen');
+    const logo = document.getElementById('lgLogo');
+    const brand = document.querySelector('.brand-logo');
+    if(logo && brand) logo.src = brand.src;
+    scr.classList.remove('hidden');
+    const form = document.getElementById('loginForm');
+    const codeEl = document.getElementById('lgCode'), pinEl = document.getElementById('lgPin');
+    const errEl = document.getElementById('lgErr'), btn = document.getElementById('lgBtn');
+    const lastCode = urlParams.get('sp') || localStorage.getItem('fst:lastCode') || '';
+    codeEl.value = lastCode;
+    const note = sessionStorage.getItem('fst:loginMsg');
+    if(note){ errEl.style.color = 'var(--muted)'; errEl.textContent = note; sessionStorage.removeItem('fst:loginMsg'); }
+    setTimeout(()=> (lastCode ? pinEl : codeEl).focus(), 1500);
+    const fail = (msg)=>{
+      errEl.style.color = 'var(--red)'; errEl.textContent = msg;
+      form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+      pinEl.value = ''; pinEl.focus();
+    };
+    form.addEventListener('submit', async ev=>{
+      ev.preventDefault();
+      const code = codeEl.value.trim().toUpperCase(), pin = pinEl.value.trim();
+      if(!code){ fail('Enter your staff code.'); codeEl.focus(); return; }
+      if(!pin){ fail('Enter your PIN.'); return; }
+      const ep = getEndpoint();
+      if(!ep){ fail('Sign-in is not set up yet. Ask your manager.'); return; }
+      btn.disabled = true; btn.textContent = 'Signing in…'; errEl.textContent = '';
+      try{
+        const res = await fetch(ep + (ep.includes('?')?'&':'?') + 'action=login&code=' + encodeURIComponent(code) + '&pin=' + encodeURIComponent(pin) + '&_t=' + Date.now(), {cache:'no-store'});
+        const data = await res.json();
+        if(!data || Array.isArray(data) || typeof data.ok === 'undefined'){
+          fail('Sign-in is not set up on the server yet. Ask your manager.');
+        } else if(data.ok){
+          try{
+            localStorage.setItem('fst:lastCode', code);
+            localStorage.setItem(SESSION_KEY, JSON.stringify({code:data.code, name:data.name, role:data.role, team:data.team||[], token:data.token, exp:data.exp}));
+          }catch(e){}
+          if(!localStorage.getItem(SESSION_KEY)){
+            fail('This browser is blocking storage, so sign-in cannot be kept. Turn off private browsing and try again.');
+            btn.disabled = false; btn.textContent = 'Sign in';
+            return;
+          }
+          setTimeout(()=> location.reload(), 80);
+          return;
+        } else if(data.error === 'locked'){
+          fail('Too many wrong attempts. Try again in 15 minutes.');
+        } else {
+          fail('Incorrect staff code or PIN.');
+        }
+      }catch(err){
+        fail("Can't reach the server. Check your connection and try again.");
+      }
+      btn.disabled = false; btn.textContent = 'Sign in';
+    });
+  }
+  (function(){
+    const so = document.getElementById('signOutBtn');
+    if(!so) return;
+    if(AUTH_REQUIRED && getSession()) so.classList.remove('hidden');
+    so.addEventListener('click', ()=>{ if(confirm('Sign out of this phone?')) signOut(); });
+  })();
+
+  if(AUTH_REQUIRED && !session){
+    showLoginScreen();
+  } else if(managerMode){
     renderManagerDashboardPage();
   } else {
     renderAll();
