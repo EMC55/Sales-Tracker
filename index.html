@@ -253,7 +253,7 @@
 
     <div id="creditUtilSection">
     <h2 class="section-title">Your credit utilization</h2>
-    <p class="hint">Showing your own numbers only — switch salesperson at the top to view another. Core customers must reach <b>≥30%</b> utilization · Non-core customers must reach <b>≥10%</b> utilization.</p>
+    <p class="hint">Your own numbers only. Targets: core <b>≥30%</b> · non-core <b>≥10%</b>.</p>
     <p id="dashDataSource" class="hint" style="font-weight: 700; margin: 0px 0px 14px; color: var(--green);">✓ Live from the shared Google Sheet — same numbers on every device.</p>
 
     <div class="card chart-card">
@@ -690,7 +690,7 @@
   :root{
     --ink:#f1f5f9; --muted:#94a3b8; --line:#1e293b; --bg:#0b1120; --card:#111827;
     --brand:#5c7fa3; --brand-ink:#a9c2d9; --brand-soft:#1b2a3a;
-    --green-soft:#1c2b22; --red-soft:#2e1f1d; --amber-soft:#2b2518; --off-soft:#242231;
+    --green:#8fb0d4; --green-soft:#1b2a3a; --amber:#6d87a8; --amber-soft:#17222f; --red-soft:#2e1f1d; --off-soft:#222833;
   }
 }
 *{box-sizing:border-box;}
@@ -825,6 +825,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 .entry-icon i{width:20px;height:20px;color:var(--brand);}
 .entry-body{flex:1;min-width:0;}
 .entry-top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;}
+#missedCustomers{gap:6px;}
+#missedCustomers .entry{padding:8px 12px;gap:10px;align-items:center;}
+#missedCustomers .entry-avatar{width:32px;height:32px;font-size:11px;}
+#missedCustomers .entry-top{font-size:12.5px;align-items:center;}
+#missedCustomers .entry-tag{flex:none;align-self:center;white-space:nowrap;font-size:9.5px;padding:2px 7px;border-radius:5px;line-height:1.4;}
 .entry-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap;}
 .entry-tag.new{background:var(--green-soft);color:var(--green);}
 .entry-meta{font-size:11.5px;color:var(--muted);margin-top:3px;}
@@ -2513,11 +2518,14 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     const tOuter = polarPoint(cx,cy,r+sw/2+5,targetAngle);
     const tInner = polarPoint(cx,cy,r-sw/2-5,targetAngle);
     const tick = `<line x1="${tInner.x.toFixed(1)}" y1="${tInner.y.toFixed(1)}" x2="${tOuter.x.toFixed(1)}" y2="${tOuter.y.toFixed(1)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>`;
-    const pctText = `<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="27" font-weight="800" fill="var(--ink)">${pct.toFixed(2)}%</text>`;
+    const tl = polarPoint(cx,cy,r+sw/2+14,targetAngle);
+    const tAnc = targetAngle < -20 ? 'end' : (targetAngle > 20 ? 'start' : 'middle');
+    const tLabel = `<text x="${tl.x.toFixed(1)}" y="${(tl.y+3).toFixed(1)}" text-anchor="${tAnc}" font-size="9" font-weight="700" fill="var(--muted)">Target ${target}%</text>`;
+    const pctText = `<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${pct.toFixed(2)}%</text>`;
     const rmText = `<text x="${cx}" y="${cy+19}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Used ${fmtRM(rm)}</text>`;
     const clText = `<text x="16" y="${h-14}" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: ${fmtRM(cl)} &middot; Left: ${fmtRM(Math.max(cl-rm,0))}</text>`;
     const labelText = `<text x="${w-16}" y="${h-14}" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">${label}</text>`;
-    svg.innerHTML = hit + track + fillArc + tick + pctText + rmText + clText + labelText;
+    svg.innerHTML = hit + track + fillArc + tick + tLabel + pctText + rmText + clText + labelText;
   }
 
   function customerOrdersThisMonth(customer){
