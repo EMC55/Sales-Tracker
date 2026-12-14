@@ -256,24 +256,25 @@
     <p class="hint">Your own numbers only. Targets: core <b>≥30%</b> · non-core <b>≥10%</b>.</p>
     <p id="dashDataSource" class="hint" style="font-weight: 700; margin: 0px 0px 14px; color: var(--green);">✓ Live from the shared Google Sheet — same numbers on every device.</p>
 
-    <div class="card chart-card">
-      <div class="chart-head"><span class="dot core"></span><span>Core customers · target 30%</span></div>
-      <svg id="coreChart" viewBox="0 0 320 160" class="chart-svg"><rect x="12" y="34" width="296.0" height="82.0" rx="6" fill="none" stroke="var(--line)" stroke-width="1"></rect><rect class="dash-bar" x="12" y="34" width="2.0" height="82.0" rx="6" fill="var(--red)" style="cursor:pointer;"></rect><text x="20" y="22.0" font-size="16" font-weight="800" fill="var(--ink)">0.00%</text><text x="308" y="22.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used RM0</text><line x1="228.8" y1="30" x2="228.8" y2="120.0" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"></line><text x="228.8" y="26.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target 30%</text><text x="12" y="134.0" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: RM3,250,000 · Left: RM3,250,000</text><text x="308" y="134.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">C020</text></svg>
-      <p class="hint" style="margin:6px 0 0;">Tap the bar to see this month's sales by customer.</p>
-      <div id="coreBreakdown" class="entry-list hidden"></div>
+    <div class="credit-grid">
+      <div class="card credit-card" id="coreCard">
+        <div class="credit-title">Core</div>
+        <svg id="coreChart" viewBox="0 0 160 92" class="chart-svg"></svg>
+        <div class="credit-used" id="coreUsed"></div>
+        <span class="credit-chip" id="coreChip"></span>
+        <div class="credit-foot" id="coreFoot"></div>
+      </div>
+      <div class="card credit-card" id="noncoreCard">
+        <div class="credit-title">Non-core</div>
+        <svg id="noncoreChart" viewBox="0 0 160 92" class="chart-svg"></svg>
+        <div class="credit-used" id="noncoreUsed"></div>
+        <span class="credit-chip" id="noncoreChip"></span>
+        <div class="credit-foot" id="noncoreFoot"></div>
+      </div>
     </div>
-
-    <div class="card chart-card">
-      <div class="chart-head"><span class="dot noncore"></span><span>Non-core customers · target 10%</span></div>
-      <svg id="noncoreChart" viewBox="0 0 320 160" class="chart-svg"><rect x="12" y="34" width="296.0" height="82.0" rx="6" fill="none" stroke="var(--line)" stroke-width="1"></rect><rect class="dash-bar" x="12" y="34" width="14.0" height="82.0" rx="6" fill="var(--red)" style="cursor:pointer;"></rect><text x="20" y="22.0" font-size="16" font-weight="800" fill="var(--ink)">0.65%</text><text x="308" y="22.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">Used RM48,000</text><line x1="228.8" y1="30" x2="228.8" y2="120.0" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"></line><text x="228.8" y="26.0" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--amber)">target 10%</text><text x="12" y="134.0" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: RM7,410,000 · Left: RM7,362,000</text><text x="308" y="134.0" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">C020</text></svg>
-      <p class="hint" style="margin:6px 0 0;">Tap the bar to see this month's sales by customer.</p>
-      <div id="noncoreBreakdown" class="entry-list hidden"></div>
-    </div>
-
-    <div class="legend-row">
-      <span><i class="sw meet"></i>Meets target</span>
-      <span><i class="sw miss"></i>Below target</span>
-    </div>
+    <p class="hint credit-tap">Tap a card to see this month's sales by customer.</p>
+    <div id="coreBreakdown" class="entry-list hidden"></div>
+    <div id="noncoreBreakdown" class="entry-list hidden"></div>
     </div>
 
     <div id="newCustSection">
@@ -865,6 +866,19 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
 #trailList{margin-top:12px;}
 
 .chart-card{padding:14px 12px 10px;}
+.credit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.credit-card{padding:12px 8px;text-align:center;cursor:pointer;margin-bottom:0;}
+.credit-title{font-size:12px;font-weight:700;}
+.credit-card .chart-svg{width:100%;height:auto;display:block;}
+.credit-used{font-size:11px;color:var(--muted);font-weight:600;margin-top:-2px;}
+.credit-chip{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;padding:5px 9px;border-radius:8px;}
+.credit-chip.need{background:var(--red-soft);color:var(--red);}
+.credit-chip.ok{background:var(--brand-soft);color:var(--brand-ink);}
+.credit-foot{font-size:10px;color:var(--muted);margin-top:8px;font-weight:600;}
+.credit-tap{text-align:center;margin:10px 0 12px;}
+#coreBreakdown,#noncoreBreakdown{margin-bottom:12px;}
+.breakdown-title{font-size:12px;font-weight:700;color:var(--muted);margin:2px 0 -2px;}
+
 .chart-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;margin-bottom:6px;padding:0 4px;}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
 .dot.core{background:var(--brand);}
@@ -2505,27 +2519,21 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
   }
   function drawChart(svgId, label, pct, rm, cl, target){
     const svg = document.getElementById(svgId);
-    const w=320,h=160, cx=160, cy=92, r=60, sw=13;
+    const p = svgId.replace('Chart','');
+    const cx=80, cy=80, r=60, sw=12;
     const meets = pct>=target;
-    const maxScale = Math.max(target*2, pct*1.15, target+5);
-    const valueRatio = Math.max(0, Math.min(1, pct/maxScale));
-    const targetRatio = Math.max(0, Math.min(1, target/maxScale));
-    const valueAngle = -90 + valueRatio*180;
-    const targetAngle = -90 + targetRatio*180;
-    const hit = `<rect class="dash-bar" x="16" y="8" width="288" height="140" fill="transparent" style="cursor:pointer;"/>`;
+    const prog = Math.max(0, Math.min(1, target ? pct/target : 0));
+    const ang = -90 + prog*180;
     const track = `<path d="${describeArc(cx,cy,r,-90,90)}" fill="none" stroke="var(--line)" stroke-width="${sw}" stroke-linecap="round"/>`;
-    const fillArc = valueAngle>-90 ? `<path class="dash-bar" d="${describeArc(cx,cy,r,-90,valueAngle)}" fill="none" stroke="${meets?'var(--brand)':'var(--red)'}" stroke-width="${sw}" stroke-linecap="round" style="cursor:pointer;"/>` : '';
-    const tOuter = polarPoint(cx,cy,r+sw/2+5,targetAngle);
-    const tInner = polarPoint(cx,cy,r-sw/2-5,targetAngle);
-    const tick = `<line x1="${tInner.x.toFixed(1)}" y1="${tInner.y.toFixed(1)}" x2="${tOuter.x.toFixed(1)}" y2="${tOuter.y.toFixed(1)}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>`;
-    const tl = polarPoint(cx,cy,r+sw/2+14,targetAngle);
-    const tAnc = targetAngle < -20 ? 'end' : (targetAngle > 20 ? 'start' : 'middle');
-    const tLabel = `<text x="${tl.x.toFixed(1)}" y="${(tl.y+3).toFixed(1)}" text-anchor="${tAnc}" font-size="9" font-weight="700" fill="var(--muted)">Target ${target}%</text>`;
-    const pctText = `<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${pct.toFixed(2)}%</text>`;
-    const rmText = `<text x="${cx}" y="${cy+19}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">Used ${fmtRM(rm)}</text>`;
-    const clText = `<text x="16" y="${h-14}" font-size="10.5" font-weight="700" fill="var(--muted)">Limit: ${fmtRM(cl)} &middot; Left: ${fmtRM(Math.max(cl-rm,0))}</text>`;
-    const labelText = `<text x="${w-16}" y="${h-14}" font-size="10.5" font-weight="700" text-anchor="end" fill="var(--muted)">${label}</text>`;
-    svg.innerHTML = hit + track + fillArc + tick + tLabel + pctText + rmText + clText + labelText;
+    const fillArc = prog>0 ? `<path d="${describeArc(cx,cy,r,-90,ang)}" fill="none" stroke="${meets?'var(--brand)':'var(--red)'}" stroke-width="${sw}" stroke-linecap="round"/>` : '';
+    const pctText = `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="24" font-weight="800" fill="var(--ink)">${pct.toFixed(1)}%</text>`;
+    const subText = `<text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">of ${target}% target</text>`;
+    svg.innerHTML = pctText + subText + track + fillArc;
+    document.getElementById(p+'Used').textContent = 'Used ' + fmtRM(rm);
+    const chip = document.getElementById(p+'Chip');
+    if(meets){ chip.className = 'credit-chip ok'; chip.textContent = 'Target reached ✓'; }
+    else { chip.className = 'credit-chip need'; chip.textContent = fmtRM(Math.max(target/100*cl - rm, 0)) + ' to go'; }
+    document.getElementById(p+'Foot').textContent = 'Limit ' + fmtRM(cl);
   }
 
   function customerOrdersThisMonth(customer){
@@ -2560,9 +2568,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     if(!isHidden){ wrap.classList.add('hidden'); return; }
     const byCustomer = cachedSheetOrders ? bucketSalesFromSheet(cachedSheetOrders, which==='core', sp()) : bucketSales(which==='core');
     const keys = Object.keys(byCustomer).sort((a,b)=> byCustomer[b]-byCustomer[a]);
-    if(keys.length===0){ wrap.innerHTML = '<p class="empty">No sales logged this month yet for this group.</p>'; }
+    const bTitle = `<div class="breakdown-title">${which==='core'?'Core':'Non-core'} customers · sales this month</div>`;
+    if(keys.length===0){ wrap.innerHTML = bTitle + '<p class="empty">No sales logged this month yet for this group.</p>'; }
     else {
-      wrap.innerHTML = keys.map(c=>`
+      wrap.innerHTML = bTitle + keys.map(c=>`
         <div class="entry breakdown-cust" data-customer="${c.replace(/"/g,'&quot;')}" style="cursor:pointer;">
           <div class="entry-icon"><i data-lucide="building-2"></i></div>
           <div class="entry-body">
@@ -2577,8 +2586,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Hel
     }
     wrap.classList.remove('hidden');
   }
-  document.getElementById('coreChart').addEventListener('click', e=>{ if(e.target.classList.contains('dash-bar')) toggleBreakdown('core'); });
-  document.getElementById('noncoreChart').addEventListener('click', e=>{ if(e.target.classList.contains('dash-bar')) toggleBreakdown('noncore'); });
+  document.getElementById('coreCard').addEventListener('click', ()=> toggleBreakdown('core'));
+  document.getElementById('noncoreCard').addEventListener('click', ()=> toggleBreakdown('noncore'));
 
   async function fetchZeroBaselineFlag(s){
     const ep = getEndpoint(); if(!ep) return localStorage.getItem(storeKey('zeroBaseline')) === 'true'; // offline fallback
